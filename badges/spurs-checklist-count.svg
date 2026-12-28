@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="286" height="20" viewBox="0 0 286 20" role="img" aria-label="SPURS Checklist: 7,090 printings · 211 sets">
+  <title>SPURS Checklist: 7,090 printings · 211 sets</title>
+  <linearGradient id="s" x2="0" y2="100%">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".1"/>
+    <stop offset="1" stop-color="#000000" stop-opacity=".15"/>
+  </linearGradient>
+  <clipPath id="r">
+    <rect width="286" height="20" rx="3" fill="#ffffff"/>
+  </clipPath>
+  <g clip-path="url(#r)">
+    <rect width="113" height="20" fill="#0a0a0a"/>
+    <rect x="113" width="173" height="20" fill="#d4af37"/>
+    <rect width="286" height="20" fill="url(#s)"/>
+    <rect x="0.5" y="0.5" width="285" height="19" rx="2.5" fill="none" stroke="#d4af37" stroke-opacity="0.45"/>
+  </g>
+  <g text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" text-rendering="geometricPrecision" font-size="11">
+    <text x="56.5" y="14" fill="#f5f2eb" font-weight="600">SPURS Checklist</text>
+    <text x="199.5" y="14" fill="#0a0a0a" font-weight="700">7,090 printings · 211 sets</text>
+  </g>
+</svg>

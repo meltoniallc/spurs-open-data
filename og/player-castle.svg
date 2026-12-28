@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Stephon Castle SPURS Checklist Rainbow Ledger preview card">
+  <title>Stephon Castle — Meltonia SPURS Checklist</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a0a0a"/>
+      <stop offset="55%" stop-color="#0f1116"/>
+      <stop offset="100%" stop-color="#07080a"/>
+    </linearGradient>
+    <linearGradient id="prism" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ff4f9a"/>
+      <stop offset="26%" stop-color="#ff9f43"/>
+      <stop offset="52%" stop-color="#d4af37"/>
+      <stop offset="76%" stop-color="#18c3b4"/>
+      <stop offset="100%" stop-color="#4aa3ff"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="84%" cy="18%" r="48%">
+      <stop offset="0%" stop-color="#d4af37" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#d4af37" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <rect width="1200" height="6" fill="url(#prism)"/>
+  <rect x="24" y="24" width="1152" height="582" rx="18" fill="none" stroke="#d4af37" stroke-opacity="0.28" stroke-width="1.5"/>
+  <g transform="translate(60, 66)">
+    <path d="M18 3l13 7.5v15L18 33 5 25.5v-15z" fill="none" stroke="#d4af37" stroke-width="2"/>
+    <path d="M18 9v18M10 13.5l16 9M26 13.5l-16 9" stroke="#d4af37" stroke-width="1.5"/>
+    <text x="48" y="24" fill="#d4af37" font-family="DM Mono,ui-monospace,Menlo,monospace" font-size="16" font-weight="600" letter-spacing="3">MELTONIA · SPURS CHECKLIST · RAINBOW LEDGER</text>
+  </g>
+  <g transform="translate(952, 66)">
+    <rect width="188" height="34" rx="17" fill="#17140d" stroke="#d4af37" stroke-opacity="0.6"/>
+    <text x="94" y="22" text-anchor="middle" fill="#f0d78c" font-family="DM Mono,ui-monospace,Menlo,monospace" font-size="13" letter-spacing="1.4">CATALOG #5</text>
+  </g>
+  <text x="60" y="218" fill="#f5f2eb" font-family="Bebas Neue,Impact,Arial Narrow,sans-serif" font-size="94" letter-spacing="3">STEPHON CASTLE</text>
+  <text x="60" y="264" fill="#c4c8d0" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="24">Rookie &amp; 2026–27 releases · Source coverage &amp; unresolved evidence visible</text>
+  <line x1="60" y1="308" x2="1140" y2="308" stroke="#262930" stroke-width="1.5"/>
+  <g transform="translate(60, 356)">
+    <rect width="252" height="154" rx="12" fill="#121316" stroke="#2a2d34" stroke-width="1.5"/>
+    <rect x="0" y="0" width="252" height="3" rx="1.5" fill="#d4af37"/>
+    <text x="22" y="36" fill="#9ea3ad" font-family="DM Mono,ui-monospace,Menlo,monospace" font-size="12" letter-spacing="1.6">CATALOGED PRINTINGS</text>
+    <text x="22" y="96" fill="#d4af37" font-family="Bebas Neue,Impact,Arial Narrow,sans-serif" font-size="52" letter-spacing="1.5">912</text>
+    <text x="22" y="130" fill="#c4c8d0" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="14">276 base designs</text>
+  </g>
+  <g transform="translate(336, 356)">
+    <rect width="252" height="154" rx="12" fill="#121316" stroke="#2a2d34" stroke-width="1.5"/>
+    <rect x="0" y="0" width="252" height="3" rx="1.5" fill="#f5f2eb"/>
+    <text x="22" y="36" fill="#9ea3ad" font-family="DM Mono,ui-monospace,Menlo,monospace" font-size="12" letter-spacing="1.6">RELEASES</text>
+    <text x="22" y="96" fill="#f5f2eb" font-family="Bebas Neue,Impact,Arial Narrow,sans-serif" font-size="52" letter-spacing="1.5">48</text>
+    <text x="22" y="130" fill="#c4c8d0" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="14">Pre-NBA through 2025–26 coverage</text>
+  </g>
+  <g transform="translate(612, 356)">
+    <rect width="252" height="154" rx="12" fill="#121316" stroke="#2a2d34" stroke-width="1.5"/>
+    <rect x="0" y="0" width="252" height="3" rx="1.5" fill="#18c3b4"/>
+    <text x="22" y="36" fill="#9ea3ad" font-family="DM Mono,ui-monospace,Menlo,monospace" font-size="12" letter-spacing="1.6">2026–27 SPOTLIGHT</text>
+    <text x="22" y="96" fill="#18c3b4" font-family="Bebas Neue,Impact,Arial Narrow,sans-serif" font-size="52" letter-spacing="1.5">29</text>
+    <text x="22" y="130" fill="#c4c8d0" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="14">2 Topps releases</text>
+  </g>
+  <g transform="translate(888, 356)">
+    <rect width="252" height="154" rx="12" fill="#121316" stroke="#2a2d34" stroke-width="1.5"/>
+    <rect x="0" y="0" width="252" height="3" rx="1.5" fill="#d4af37"/>
+    <text x="22" y="36" fill="#9ea3ad" font-family="DM Mono,ui-monospace,Menlo,monospace" font-size="12" letter-spacing="1.6">IN STOCK AT MELTONIA</text>
+    <text x="22" y="96" fill="#d4af37" font-family="Bebas Neue,Impact,Arial Narrow,sans-serif" font-size="52" letter-spacing="1.5">29</text>
+    <text x="22" y="130" fill="#c4c8d0" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="14">matched storefront singles</text>
+  </g>
+  <line x1="60" y1="546" x2="1140" y2="546" stroke="#262930" stroke-width="1"/>
+  <text x="60" y="578" fill="#18c3b4" font-family="DM Mono,ui-monospace,Menlo,monospace" font-size="15">www.meltonia.com/pages/checklist#stephon-castle</text>
+  <text x="1140" y="578" text-anchor="end" fill="#9ea3ad" font-family="DM Mono,ui-monospace,Menlo,monospace" font-size="14">Catalog 2026-12-13 · Unsourced numbers remain null</text>
+</svg>

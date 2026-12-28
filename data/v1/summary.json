@@ -1,0 +1,346 @@
+{
+  "schemaVersion": 1,
+  "apiVersion": "v1",
+  "name": "SPURS Checklist Public Data API",
+  "catalogVersion": "2026.12.13-manufacturer.12-a4ca5b936414",
+  "generatedAt": "2026-12-13T00:00:00.000Z",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "doctrine": "Evidence-led catalog. Unsourced counts, serial runs, populations, sightings, and case assessments remain null or explicitly unestablished, never invented.",
+  "canonical": {
+    "checklist": "https://www.meltonia.com/pages/checklist",
+    "ghostIndex": "https://www.meltonia.com/pages/ghost-index",
+    "guide": "https://www.meltonia.com/pages/guide",
+    "shop": "https://www.meltonia.com/",
+    "spursCollection": "https://www.meltonia.com/collections/san-antonio-spurs",
+    "players": {
+      "victor-wembanyama": "https://www.meltonia.com/pages/checklist#victor-wembanyama",
+      "stephon-castle": "https://www.meltonia.com/pages/checklist#stephon-castle",
+      "dylan-harper": "https://www.meltonia.com/pages/checklist#dylan-harper",
+      "carter-bryant": "https://www.meltonia.com/pages/checklist#carter-bryant"
+    }
+  },
+  "endpoints": {
+    "summary": "/data/v1/summary.json",
+    "releases": "/data/v1/releases.json",
+    "ghostIndex": "/data/v1/ghost-index.json",
+    "glossary": "/data/v1/glossary.json",
+    "openapi": "/data/v1/openapi.json",
+    "catalogIndex": "/data/catalogs/index.json",
+    "idAliases": "/data/catalogs/id-aliases.json",
+    "products": "/data/products/index.json",
+    "feeds": {
+      "releasesRss": "/feeds/releases.xml",
+      "releasesJson": "/feeds/releases.json",
+      "ghostIndexRss": "/feeds/ghost-index.xml"
+    },
+    "badges": {
+      "spursChecklistCount": "/badges/spurs-checklist-count.svg",
+      "ghostIndexCases": "/badges/ghost-index-cases.svg"
+    },
+    "developers": "/developers"
+  },
+  "totals": {
+    "players": 3,
+    "releases": 211,
+    "printings": 7090,
+    "designs": 4868,
+    "inStockLinked": 80,
+    "matchedProducts": 80,
+    "glossaryTerms": 476
+  },
+  "spotlight2026_27": {
+    "season": "2026-27",
+    "releaseEntries": 6,
+    "uniqueReleases": [
+      "2026-27-topps",
+      "2026-27-topps-hoops"
+    ],
+    "printingCount": 114,
+    "byPlayer": {
+      "victor-wembanyama": {
+        "releaseCount": 2,
+        "printingCount": 50
+      },
+      "dylan-harper": {
+        "releaseCount": 2,
+        "printingCount": 35
+      },
+      "stephon-castle": {
+        "releaseCount": 2,
+        "printingCount": 29
+      }
+    },
+    "releases": [
+      {
+        "id": "2026-27-topps",
+        "name": "2026–27 Topps Basketball",
+        "manufacturer": "Topps",
+        "printingCount": 68,
+        "players": [
+          {
+            "playerId": "victor-wembanyama",
+            "player": "Victor Wembanyama",
+            "itemCount": 30
+          },
+          {
+            "playerId": "stephon-castle",
+            "player": "Stephon Castle",
+            "itemCount": 17
+          },
+          {
+            "playerId": "dylan-harper",
+            "player": "Dylan Harper",
+            "itemCount": 21
+          }
+        ]
+      },
+      {
+        "id": "2026-27-topps-hoops",
+        "name": "2026–27 Topps Hoops Basketball",
+        "manufacturer": "Topps",
+        "printingCount": 46,
+        "players": [
+          {
+            "playerId": "victor-wembanyama",
+            "player": "Victor Wembanyama",
+            "itemCount": 20
+          },
+          {
+            "playerId": "stephon-castle",
+            "player": "Stephon Castle",
+            "itemCount": 12
+          },
+          {
+            "playerId": "dylan-harper",
+            "player": "Dylan Harper",
+            "itemCount": 14
+          }
+        ]
+      }
+    ]
+  },
+  "players": [
+    {
+      "id": "victor-wembanyama",
+      "player": "Victor Wembanyama",
+      "catalogNumber": "1",
+      "season": "Pre-NBA through 2025–26",
+      "releaseCount": 93,
+      "designCount": 1160,
+      "itemCount": 2746,
+      "reviewItemCount": 744,
+      "unknownSerialCount": 550,
+      "inStockCount": 40,
+      "spotlight2026_27Releases": 2,
+      "spotlight2026_27Printings": 50,
+      "contentHash": "da1beb784544802fdab3efec0cc68a66000c608737ec108992c2bc267ce11189",
+      "liveChecklistUrl": "https://www.meltonia.com/pages/checklist#victor-wembanyama",
+      "shopCollectionUrl": "https://www.meltonia.com/collections/wemby",
+      "catalogIndexUrl": "/data/catalogs/victor-wembanyama/index.json",
+      "previewCardUrl": "/og/player-wembanyama.svg"
+    },
+    {
+      "id": "dylan-harper",
+      "player": "Dylan Harper",
+      "catalogNumber": "2",
+      "season": "2022–26",
+      "releaseCount": 70,
+      "designCount": 3432,
+      "itemCount": 3432,
+      "reviewItemCount": 368,
+      "unknownSerialCount": 360,
+      "inStockCount": 11,
+      "spotlight2026_27Releases": 2,
+      "spotlight2026_27Printings": 35,
+      "contentHash": "ea1c641682626213a916015c7be1cf535115128dc88bca1da11fa2fa648e6536",
+      "liveChecklistUrl": "https://www.meltonia.com/pages/checklist#dylan-harper",
+      "shopCollectionUrl": "https://www.meltonia.com/collections/dylan-harper",
+      "catalogIndexUrl": "/data/catalogs/dylan-harper/index.json",
+      "previewCardUrl": "/og/player-harper.svg"
+    },
+    {
+      "id": "stephon-castle",
+      "player": "Stephon Castle",
+      "catalogNumber": "5",
+      "season": "Pre-NBA through 2025–26",
+      "releaseCount": 48,
+      "designCount": 276,
+      "itemCount": 912,
+      "reviewItemCount": 900,
+      "unknownSerialCount": 198,
+      "inStockCount": 29,
+      "spotlight2026_27Releases": 2,
+      "spotlight2026_27Printings": 29,
+      "contentHash": "648850adac6c50fb55eef55737b5fafe25ee8bc1227113a58a77520435382a5e",
+      "liveChecklistUrl": "https://www.meltonia.com/pages/checklist#stephon-castle",
+      "shopCollectionUrl": "https://www.meltonia.com/collections/stephon-castle",
+      "catalogIndexUrl": "/data/catalogs/stephon-castle/index.json",
+      "previewCardUrl": "/og/player-castle.svg"
+    }
+  ],
+  "bySeason": [
+    {
+      "season": "2026-27",
+      "releaseCount": 6,
+      "printingCount": 114,
+      "designCount": 114,
+      "byPlayer": {
+        "victor-wembanyama": {
+          "releaseCount": 2,
+          "printingCount": 50
+        },
+        "dylan-harper": {
+          "releaseCount": 2,
+          "printingCount": 35
+        },
+        "stephon-castle": {
+          "releaseCount": 2,
+          "printingCount": 29
+        }
+      }
+    },
+    {
+      "season": "2025-26",
+      "releaseCount": 82,
+      "printingCount": 2549,
+      "designCount": 2549,
+      "byPlayer": {
+        "victor-wembanyama": {
+          "releaseCount": 25,
+          "printingCount": 447
+        },
+        "dylan-harper": {
+          "releaseCount": 34,
+          "printingCount": 1995
+        },
+        "stephon-castle": {
+          "releaseCount": 23,
+          "printingCount": 107
+        }
+      }
+    },
+    {
+      "season": "2025",
+      "releaseCount": 9,
+      "printingCount": 313,
+      "designCount": 313,
+      "byPlayer": {
+        "victor-wembanyama": {
+          "releaseCount": 2,
+          "printingCount": 4
+        },
+        "dylan-harper": {
+          "releaseCount": 6,
+          "printingCount": 307
+        },
+        "stephon-castle": {
+          "releaseCount": 1,
+          "printingCount": 2
+        }
+      }
+    },
+    {
+      "season": "2024-25",
+      "releaseCount": 36,
+      "printingCount": 1267,
+      "designCount": 614,
+      "byPlayer": {
+        "victor-wembanyama": {
+          "releaseCount": 9,
+          "printingCount": 62
+        },
+        "dylan-harper": {
+          "releaseCount": 5,
+          "printingCount": 431
+        },
+        "stephon-castle": {
+          "releaseCount": 22,
+          "printingCount": 774
+        }
+      }
+    },
+    {
+      "season": "2024",
+      "releaseCount": 13,
+      "printingCount": 337,
+      "designCount": 336,
+      "byPlayer": {
+        "victor-wembanyama": {
+          "releaseCount": 4,
+          "printingCount": 9
+        },
+        "dylan-harper": {
+          "releaseCount": 9,
+          "printingCount": 328
+        }
+      }
+    },
+    {
+      "season": "2023-24",
+      "releaseCount": 44,
+      "printingCount": 2164,
+      "designCount": 596,
+      "byPlayer": {
+        "victor-wembanyama": {
+          "releaseCount": 44,
+          "printingCount": 2164
+        }
+      }
+    },
+    {
+      "season": "2023",
+      "releaseCount": 9,
+      "printingCount": 21,
+      "designCount": 21,
+      "byPlayer": {
+        "victor-wembanyama": {
+          "releaseCount": 3,
+          "printingCount": 3
+        },
+        "dylan-harper": {
+          "releaseCount": 6,
+          "printingCount": 18
+        }
+      }
+    },
+    {
+      "season": "2022-23",
+      "releaseCount": 11,
+      "printingCount": 323,
+      "designCount": 323,
+      "byPlayer": {
+        "victor-wembanyama": {
+          "releaseCount": 3,
+          "printingCount": 5
+        },
+        "dylan-harper": {
+          "releaseCount": 8,
+          "printingCount": 318
+        }
+      }
+    },
+    {
+      "season": "Undated",
+      "releaseCount": 1,
+      "printingCount": 2,
+      "designCount": 2,
+      "byPlayer": {
+        "victor-wembanyama": {
+          "releaseCount": 1,
+          "printingCount": 2
+        }
+      }
+    }
+  ],
+  "ghostIndex": {
+    "totalTracked": 10,
+    "publishedCount": 9,
+    "candidateCount": 1,
+    "sspFamilyCount": 6,
+    "classificationNotEstablishedCount": 3,
+    "completenessSnapshotDate": "2026-11-02",
+    "classificationReviewedAt": "2026-11-04",
+    "liveUrl": "https://www.meltonia.com/pages/ghost-index",
+    "datasetUrl": "/data/v1/ghost-index.json"
+  }
+}

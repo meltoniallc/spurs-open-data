@@ -1,0 +1,968 @@
+{
+  "openapi": "3.1.0",
+  "jsonSchemaDialect": "https://json-schema.org/draft/2020-12/schema",
+  "info": {
+    "title": "Meltonia SPURS Checklist Public Data API",
+    "version": "2026.12.13-manufacturer.12-a4ca5b936414",
+    "summary": "Read-only static JSON datasets for San Antonio Spurs basketball card checklists, Ghost Index evidence ledgers, and the 476-term Hobby Atlas glossary.",
+    "description": "Versioned static JSON endpoints published by the `meltonia-card-atlas` pipeline.\n\n### Buyer vs. Reference Surfaces\n- Canonical live buyer-facing checklist: `https://www.meltonia.com/pages/checklist` (covering Victor Wembanyama, Stephon Castle, Dylan Harper, and Carter Bryant).\n- Canonical live Ghost Index: `https://www.meltonia.com/pages/ghost-index`.\n- Canonical live Card Guide & Glossary: `https://www.meltonia.com/pages/guide`.\n\n### Stable `catalog_item_id` Grammar & Legacy Aliases\n- Canonical printings use deterministic colon-delimited identifiers (`{playerId}:{releaseId}:{subset-or-title}:{card-number}:{printing}`), anchored in HTML as `#cid-{catalog_item_id}` and deep-linked via `?card={catalog_item_id}`.\n- Historical unprefixed identifiers remain resolvable via `/data/catalogs/id-aliases.json` (`legacyId -> canonicalId`).\n\n### Null-Means-Unknown Doctrine\n- Unsourced print runs, serial limits, grader populations, physical sightings, and case assessments are published explicitly as `null` or `not_assessed` — never invented as `0` or inferred from missing data.",
+    "contact": {
+      "name": "Meltonia",
+      "url": "https://www.meltonia.com/pages/contact"
+    },
+    "license": {
+      "name": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "identifier": "CC-BY-4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "x-catalog-generated-at": "2026-12-13T00:00:00.000Z"
+  },
+  "servers": [
+    {
+      "url": "https://raw.githubusercontent.com/meltoniallc/spurs-open-data/main",
+      "description": "SPURS Open Data static GitHub raw surface"
+    }
+  ],
+  "tags": [
+    {
+      "name": "v1",
+      "description": "Versioned public summary, releases, Ghost Index, and glossary endpoints"
+    },
+    {
+      "name": "catalogs",
+      "description": "Per-player catalog indexes, release chunks, and legacy ID alias maps"
+    },
+    {
+      "name": "storefront",
+      "description": "Public matched storefront inventory and population ledgers"
+    }
+  ],
+  "paths": {
+    "/data/v1/summary.json": {
+      "get": {
+        "operationId": "getSummaryV1",
+        "tags": [
+          "v1"
+        ],
+        "summary": "Catalog summary, player/season totals, 2026-27 spotlight, and Ghost Index counts",
+        "responses": {
+          "200": {
+            "description": "Versioned summary payload",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SummaryResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data/v1/releases.json": {
+      "get": {
+        "operationId": "getReleasesV1",
+        "tags": [
+          "v1"
+        ],
+        "summary": "All cataloged player releases sorted newest-first with counts, status, and in-stock tallies",
+        "responses": {
+          "200": {
+            "description": "Versioned releases list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReleasesResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data/v1/ghost-index.json": {
+      "get": {
+        "operationId": "getGhostIndexV1",
+        "tags": [
+          "v1"
+        ],
+        "summary": "Unified evidence-led Ghost Index dataset with separate published cases and unpublished candidates",
+        "responses": {
+          "200": {
+            "description": "Ghost Index evidence completeness and manufacturer classification dataset",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GhostIndexResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data/v1/glossary.json": {
+      "get": {
+        "operationId": "getGlossaryV1",
+        "tags": [
+          "v1"
+        ],
+        "summary": "Meltonia Hobby Atlas v1.0 (476 terms) with canonical #term-{id} URLs",
+        "responses": {
+          "200": {
+            "description": "Canonical 476-term Hobby Atlas glossary",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GlossaryResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data/v1/openapi.json": {
+      "get": {
+        "operationId": "getOpenApiSpecV1",
+        "tags": [
+          "v1"
+        ],
+        "summary": "This OpenAPI 3.1 read-only specification document",
+        "responses": {
+          "200": {
+            "description": "OpenAPI 3.1 JSON document",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data/catalogs/index.json": {
+      "get": {
+        "operationId": "getCatalogIndex",
+        "tags": [
+          "catalogs"
+        ],
+        "summary": "Top-level catalog manifest and per-player content hashes",
+        "responses": {
+          "200": {
+            "description": "Catalog index JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data/catalogs/id-aliases.json": {
+      "get": {
+        "operationId": "getCatalogIdAliases",
+        "tags": [
+          "catalogs"
+        ],
+        "summary": "Legacy-to-canonical catalog_item_id alias map",
+        "description": "Maps historical four-segment identifiers to current player-prefixed canonical `catalog_item_id` values.",
+        "responses": {
+          "200": {
+            "description": "Key-value map of legacy catalog IDs to canonical IDs",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IdAliasesMap"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data/catalogs/{playerId}/index.json": {
+      "get": {
+        "operationId": "getPlayerCatalogIndex",
+        "tags": [
+          "catalogs"
+        ],
+        "summary": "Player manifest and search index",
+        "parameters": [
+          {
+            "name": "playerId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/PlayerId"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Player catalog manifest and search rows",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data/catalogs/{playerId}/releases/{releaseId}.json": {
+      "get": {
+        "operationId": "getReleaseChunk",
+        "tags": [
+          "catalogs"
+        ],
+        "summary": "Individual release printings chunk",
+        "parameters": [
+          {
+            "name": "playerId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/PlayerId"
+            }
+          },
+          {
+            "name": "releaseId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]+$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Release printings payload",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data/products/index.json": {
+      "get": {
+        "operationId": "getMatchedProducts",
+        "tags": [
+          "storefront"
+        ],
+        "summary": "Public matched meltonia.com storefront listings keyed by catalog_item_id",
+        "responses": {
+          "200": {
+            "description": "Public storefront product map (handle, title, url, price, currency, available, graded, image only)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/data/pop/{playerId}.json": {
+      "get": {
+        "operationId": "getPlayerPopLedger",
+        "tags": [
+          "storefront"
+        ],
+        "summary": "Population ledger for a player (unsourced values remain null or empty)",
+        "parameters": [
+          {
+            "name": "playerId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/PlayerId"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Population ledger payload",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "PlayerId": {
+        "type": "string",
+        "enum": [
+          "victor-wembanyama",
+          "dylan-harper",
+          "stephon-castle"
+        ]
+      },
+      "CatalogItemId": {
+        "type": "string",
+        "description": "Stable colon-delimited printing identifier (`{playerId}:{releaseId}:{subset-or-title}:{card-number}:{printing}`). Legacy aliases resolve via `/data/catalogs/id-aliases.json`.",
+        "pattern": "^[a-z0-9-]+(?::[a-z0-9-]+)+$",
+        "examples": [
+          "victor-wembanyama:elite:next-up:3:base",
+          "dylan-harper:2025-26-topps-chrome:radiating-rookies:rr-2:insert:tcdb-32810509"
+        ]
+      },
+      "IdAliasesMap": {
+        "type": "object",
+        "additionalProperties": {
+          "$ref": "#/components/schemas/CatalogItemId"
+        }
+      },
+      "SummaryResponse": {
+        "type": "object",
+        "required": [
+          "schemaVersion",
+          "apiVersion",
+          "catalogVersion",
+          "generatedAt",
+          "license",
+          "doctrine",
+          "canonical",
+          "endpoints",
+          "totals",
+          "spotlight2026_27",
+          "players",
+          "bySeason",
+          "ghostIndex"
+        ],
+        "properties": {
+          "schemaVersion": {
+            "type": "integer",
+            "const": 1
+          },
+          "apiVersion": {
+            "type": "string",
+            "const": "v1"
+          },
+          "name": {
+            "type": "string"
+          },
+          "catalogVersion": {
+            "type": "string"
+          },
+          "generatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "license": {
+            "type": "string",
+            "format": "uri"
+          },
+          "doctrine": {
+            "type": "string"
+          },
+          "canonical": {
+            "type": "object"
+          },
+          "endpoints": {
+            "type": "object"
+          },
+          "totals": {
+            "type": "object",
+            "required": [
+              "players",
+              "releases",
+              "printings",
+              "designs",
+              "inStockLinked",
+              "matchedProducts",
+              "glossaryTerms"
+            ],
+            "properties": {
+              "players": {
+                "type": "integer"
+              },
+              "releases": {
+                "type": "integer"
+              },
+              "printings": {
+                "type": "integer"
+              },
+              "designs": {
+                "type": "integer"
+              },
+              "inStockLinked": {
+                "type": "integer"
+              },
+              "matchedProducts": {
+                "type": "integer"
+              },
+              "glossaryTerms": {
+                "type": "integer"
+              }
+            }
+          },
+          "spotlight2026_27": {
+            "type": "object"
+          },
+          "players": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "bySeason": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "ghostIndex": {
+            "type": "object"
+          }
+        }
+      },
+      "ReleaseRecord": {
+        "type": "object",
+        "required": [
+          "playerId",
+          "player",
+          "releaseId",
+          "name",
+          "season",
+          "seasonRaw",
+          "manufacturer",
+          "status",
+          "itemCount",
+          "designCount",
+          "inStockCount",
+          "sourceUrl",
+          "chunkUrl",
+          "liveUrl"
+        ],
+        "properties": {
+          "playerId": {
+            "$ref": "#/components/schemas/PlayerId"
+          },
+          "player": {
+            "type": "string"
+          },
+          "releaseId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "season": {
+            "type": "string"
+          },
+          "seasonRaw": {
+            "type": "string"
+          },
+          "manufacturer": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "verified",
+              "audited",
+              "review",
+              "queued"
+            ]
+          },
+          "itemCount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "designCount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "inStockCount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sourceUrl": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "chunkUrl": {
+            "type": "string"
+          },
+          "referencePath": {
+            "type": "string"
+          },
+          "liveUrl": {
+            "type": "string",
+            "format": "uri"
+          },
+          "shopCollectionUrl": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      },
+      "ReleasesResponse": {
+        "type": "object",
+        "required": [
+          "schemaVersion",
+          "apiVersion",
+          "catalogVersion",
+          "generatedAt",
+          "totalReleases",
+          "totalPrintings",
+          "releases"
+        ],
+        "properties": {
+          "schemaVersion": {
+            "type": "integer",
+            "const": 1
+          },
+          "apiVersion": {
+            "type": "string",
+            "const": "v1"
+          },
+          "catalogVersion": {
+            "type": "string"
+          },
+          "generatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "totalReleases": {
+            "type": "integer"
+          },
+          "totalPrintings": {
+            "type": "integer"
+          },
+          "releases": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReleaseRecord"
+            }
+          }
+        }
+      },
+      "GhostCase": {
+        "type": "object",
+        "required": [
+          "caseId",
+          "publicationStatus",
+          "playerId",
+          "player",
+          "releaseId",
+          "releaseName",
+          "cardId",
+          "title",
+          "variant",
+          "serial",
+          "researchUrl",
+          "liveChecklistUrl",
+          "previewCardUrl",
+          "completeness",
+          "manufacturerClassification",
+          "sightingsCount",
+          "estimatedPrintRun"
+        ],
+        "properties": {
+          "caseId": {
+            "type": "string"
+          },
+          "publicationStatus": {
+            "type": "string",
+            "enum": [
+              "published",
+              "candidate"
+            ]
+          },
+          "playerId": {
+            "$ref": "#/components/schemas/PlayerId"
+          },
+          "player": {
+            "type": "string"
+          },
+          "releaseId": {
+            "type": "string"
+          },
+          "releaseName": {
+            "type": "string"
+          },
+          "cardId": {
+            "$ref": "#/components/schemas/CatalogItemId"
+          },
+          "cardNumber": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "variant": {
+            "type": "string"
+          },
+          "serial": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "researchUrl": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "liveChecklistUrl": {
+            "type": "string",
+            "format": "uri"
+          },
+          "previewCardUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "completeness": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "assessment": {
+                "type": "string",
+                "enum": [
+                  "not_assessed"
+                ]
+              },
+              "checkedAt": {
+                "type": "string"
+              },
+              "completed": {
+                "type": "integer"
+              },
+              "total": {
+                "type": "integer"
+              },
+              "percent": {
+                "type": "integer"
+              },
+              "identityCheckComplete": {
+                "type": "boolean"
+              },
+              "checks": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string",
+                  "enum": [
+                    "complete",
+                    "pending"
+                  ]
+                }
+              }
+            }
+          },
+          "manufacturerClassification": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "ssp_family",
+                  "not_established"
+                ]
+              },
+              "label": {
+                "type": "string"
+              },
+              "detail": {
+                "type": "string"
+              },
+              "sourceLabel": {
+                "type": "string"
+              },
+              "sourceUrl": {
+                "type": "string",
+                "format": "uri"
+              },
+              "sourceLinkText": {
+                "type": "string"
+              }
+            }
+          },
+          "sightingsCount": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Always null unless an audited sighting count is published; never invented."
+          },
+          "estimatedPrintRun": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Always null unless manufacturer-stated; never inferred."
+          }
+        }
+      },
+      "GhostIndexResponse": {
+        "type": "object",
+        "required": [
+          "schemaVersion",
+          "apiVersion",
+          "catalogVersion",
+          "generatedAt",
+          "completenessSnapshotDate",
+          "classificationReviewedAt",
+          "liveUrl",
+          "methodologyUrl",
+          "scopeNote",
+          "semantics",
+          "checkDefinitions",
+          "counts",
+          "cases",
+          "candidates"
+        ],
+        "properties": {
+          "schemaVersion": {
+            "type": "integer",
+            "const": 1
+          },
+          "apiVersion": {
+            "type": "string",
+            "const": "v1"
+          },
+          "catalogVersion": {
+            "type": "string"
+          },
+          "generatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "completenessSnapshotDate": {
+            "type": "string"
+          },
+          "classificationReviewedAt": {
+            "type": "string"
+          },
+          "liveUrl": {
+            "type": "string",
+            "format": "uri"
+          },
+          "methodologyUrl": {
+            "type": "string",
+            "format": "uri"
+          },
+          "scopeNote": {
+            "type": "string"
+          },
+          "semantics": {
+            "type": "object"
+          },
+          "checkDefinitions": {
+            "type": "object"
+          },
+          "counts": {
+            "type": "object",
+            "required": [
+              "total",
+              "published",
+              "candidate"
+            ],
+            "properties": {
+              "total": {
+                "type": "integer"
+              },
+              "published": {
+                "type": "integer"
+              },
+              "candidate": {
+                "type": "integer"
+              }
+            }
+          },
+          "cases": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GhostCase"
+            }
+          },
+          "candidates": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GhostCase"
+            }
+          }
+        }
+      },
+      "GlossaryTerm": {
+        "type": "object",
+        "required": [
+          "id",
+          "term",
+          "definition",
+          "nuance",
+          "branch",
+          "limb",
+          "kind",
+          "aliases",
+          "sources",
+          "related",
+          "deep",
+          "reviewed",
+          "neighbors",
+          "anchor",
+          "url"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "term": {
+            "type": "string"
+          },
+          "definition": {
+            "type": "string"
+          },
+          "nuance": {
+            "type": "string"
+          },
+          "branch": {
+            "type": "string"
+          },
+          "limb": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "aliases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "related": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "deep": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "reviewed": {
+            "type": "string"
+          },
+          "neighbors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "anchor": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      },
+      "GlossaryResponse": {
+        "type": "object",
+        "required": [
+          "schemaVersion",
+          "apiVersion",
+          "title",
+          "version",
+          "reviewed",
+          "sourceMd5",
+          "termCount",
+          "liveGuideUrl",
+          "terms"
+        ],
+        "properties": {
+          "schemaVersion": {
+            "type": "integer",
+            "const": 1
+          },
+          "apiVersion": {
+            "type": "string",
+            "const": "v1"
+          },
+          "title": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "reviewed": {
+            "type": "string"
+          },
+          "sourceMd5": {
+            "type": "string"
+          },
+          "termCount": {
+            "type": "integer"
+          },
+          "liveGuideUrl": {
+            "type": "string",
+            "format": "uri"
+          },
+          "terms": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GlossaryTerm"
+            }
+          }
+        }
+      }
+    }
+  }
+}
