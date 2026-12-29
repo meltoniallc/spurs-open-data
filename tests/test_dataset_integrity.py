@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import subprocess
+import sys
 import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -12,6 +14,7 @@ DATA_V1 = ROOT / "data" / "v1"
 FEEDS_DIR = ROOT / "feeds"
 BADGES_DIR = ROOT / "badges"
 OG_DIR = ROOT / "og"
+EXAMPLES_DIR = ROOT / "examples"
 
 
 def _load_json(path: Path) -> dict:
@@ -133,6 +136,58 @@ class DatasetIntegrityTest(unittest.TestCase):
                     f"Expected <svg> root in {path}, got {root.tag}",
                 )
                 self.assertTrue(root.attrib.get("viewBox") or root.attrib.get("width"))
+
+    def test_citation_cff_metadata(self):
+        citation_path = ROOT / "CITATION.cff"
+        self.assertTrue(citation_path.is_file(), "CITATION.cff must exist at repository root")
+        text = citation_path.read_text(encoding="utf-8")
+        summary = _load_json(DATA_V1 / "summary.json")
+        expected_version = summary["catalogVersion"].split("-", 1)[0]
+
+        for required_line in (
+            "cff-version: 1.2.0",
+            "type: dataset",
+            'title: "San Antonio Spurs Basketball Card Open Dataset"',
+            f'version: "{expected_version}"',
+            "license: CC-BY-4.0",
+            'repository-code: "https://github.com/meltoniallc/spurs-open-data"',
+            'url: "https://www.meltonia.com/pages/checklist"',
+            'name: "Meltonia LLC"',
+        ):
+            self.assertIn(required_line, text)
+
+    def test_example_client_local_dir(self):
+        script = EXAMPLES_DIR / "fetch_spurs_open_data.py"
+        self.assertTrue(script.is_file(), "examples/fetch_spurs_open_data.py must exist")
+
+        summary = _load_json(DATA_V1 / "summary.json")
+        ghost = _load_json(DATA_V1 / "ghost-index.json")
+
+        text_run = subprocess.run(
+            [sys.executable, "-B", str(script), "--local-dir", str(ROOT)],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=False,
+        )
+        self.assertEqual(text_run.returncode, 0, msg=text_run.stderr)
+        self.assertIn(summary["catalogVersion"], text_run.stdout)
+        self.assertIn("7,090 printings", text_run.stdout)
+        self.assertIn("GI-WEM-001", text_run.stdout)
+
+        json_run = subprocess.run(
+            [sys.executable, "-B", str(script), "--local-dir", str(ROOT), "--json"],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            check=False,
+        )
+        self.assertEqual(json_run.returncode, 0, msg=json_run.stderr)
+        payload = json.loads(json_run.stdout)
+        self.assertEqual(payload["catalogVersion"], summary["catalogVersion"])
+        self.assertEqual(payload["totals"]["printings"], summary["totals"]["printings"])
+        self.assertEqual(payload["ghostIndex"]["published"], ghost["counts"]["published"])
+        self.assertEqual(len(payload["ghostIndex"]["cases"]), len(ghost["cases"]))
 
 
 if __name__ == "__main__":
