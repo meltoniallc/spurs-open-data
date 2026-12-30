@@ -2,10 +2,17 @@
 
 from __future__ import annotations
 
+import importlib.util
+import io
 import json
+import os
+import re
+import socket
 import subprocess
 import sys
+import tempfile
 import unittest
+from unittest import mock
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -16,11 +23,49 @@ BADGES_DIR = ROOT / "badges"
 OG_DIR = ROOT / "og"
 EXAMPLES_DIR = ROOT / "examples"
 
+_LOCAL_PATH_RE = re.compile(
+    r"(?i)(?:file://|(?<![A-Za-z0-9_])/(?:Users|home|root|etc)/|[A-Z]:\\\\(?:Users|Windows|Program Files)|\\\\\\\\wsl)"
+)
+_CREDENTIAL_PREFIX_RE = re.compile(
+    r"(?:"
+    r"(?<![A-Za-z0-9_\-])(?:sk|rk)_(?:live|test)_[A-Za-z0-9]{16,}|"
+    r"(?<![A-Za-z0-9_\-])sk-[A-Za-z0-9_\-]{20,}|"
+    r"(?<![A-Za-z0-9_\-])gh[pousr]_[A-Za-z0-9]{20,}|"
+    r"(?<![A-Za-z0-9_\-])github_pat_[A-Za-z0-9_]{30,}|"
+    r"(?<![A-Za-z0-9_\-])xox[baprs]-[A-Za-z0-9\-]{10,}|"
+    r"(?<![A-Za-z0-9_\-])(?:AKIA|ASIA)[0-9A-Z]{16}\b|"
+    r"(?<![A-Za-z0-9_\-])shp(?:at|ss|ca|pa)_[a-fA-F0-9]{32}|"
+    r"(?<![A-Za-z0-9_\-])AIza[0-9A-Za-z_\-]{35}|"
+    r"(?<![A-Za-z0-9_\-])glpat-[A-Za-z0-9_\-]{20,}|"
+    r"(?<![A-Za-z0-9_\-])npm_[A-Za-z0-9]{30,}|"
+    r"(?<![A-Za-z0-9_\-])hf_[A-Za-z0-9]{20,}|"
+    r"(?<![A-Za-z0-9_\-])xai-[A-Za-z0-9_\-]{20,}|"
+    r"-----BEGIN [A-Z0-9 ]{0,40}PRIVATE KEY(?: BLOCK)?-----"
+    r")"
+)
+_SVG_ACTIVE_RAW_RE = re.compile(
+    r"(?i)(?:<\s*(?:[a-z0-9_-]+:)?(?:script|foreignObject)\b"
+    r"|\bon[a-z]+\s*="
+    r"|javascript:"
+    r"|vbscript:"
+    r"|<!(?:DOCTYPE|ENTITY)\b"
+    r"|(?:xlink:)?href\s*=\s*[\"']\s*(?:https?:|//|javascript:))"
+)
+
 
 def _load_json(path: Path) -> dict:
     data = json.loads(path.read_text(encoding="utf-8"))
     assert isinstance(data, dict), f"{path} must parse to a JSON object"
     return data
+
+
+def _load_example_client_module():
+    script = EXAMPLES_DIR / "fetch_spurs_open_data.py"
+    spec = importlib.util.spec_from_file_location("fetch_spurs_open_data", script)
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
 class DatasetIntegrityTest(unittest.TestCase):
@@ -33,7 +78,9 @@ class DatasetIntegrityTest(unittest.TestCase):
                 self.assertTrue(data, f"{path} should not be empty")
 
     def test_openapi_spec_is_valid_3_1(self):
-        spec = _load_json(DATA_V1 / "openapi.json")
+        raw_text = (DATA_V1 / "openapi.json").read_text(encoding="utf-8")
+        self.assertNotIn("meltonia-card-atlas", raw_text)
+        spec = json.loads(raw_text)
         self.assertTrue(str(spec.get("openapi", "")).startswith("3.1."))
         self.assertEqual(spec["info"]["license"]["identifier"], "CC-BY-4.0")
         self.assertIn("/data/v1/summary.json", spec["paths"])
@@ -41,6 +88,12 @@ class DatasetIntegrityTest(unittest.TestCase):
         self.assertIn("/data/v1/ghost-index.json", spec["paths"])
         self.assertIn("/data/v1/glossary.json", spec["paths"])
         self.assertIn("/data/v1/openapi.json", spec["paths"])
+        # Every documented path must correspond to a static file hosted in this repository.
+        for api_path in spec["paths"]:
+            self.assertNotIn("{", api_path, f"Unhosted templated path in openapi.json: {api_path}")
+            target = (ROOT / api_path.lstrip("/")).resolve()
+            self.assertTrue(target.is_relative_to(ROOT.resolve()))
+            self.assertTrue(target.is_file(), f"Documented OpenAPI path missing from repo: {api_path}")
         self.assertTrue(spec["components"]["schemas"])
         server_urls = [srv["url"] for srv in spec.get("servers", [])]
         self.assertTrue(server_urls)
@@ -126,16 +179,70 @@ class DatasetIntegrityTest(unittest.TestCase):
     def test_svg_badges_and_og_cards_parse_as_valid_svg(self):
         badge_svgs = sorted(BADGES_DIR.glob("*.svg"))
         og_svgs = sorted(OG_DIR.glob("*.svg"))
+        all_svgs = sorted({*badge_svgs, *og_svgs, *ROOT.rglob("*.svg")})
         self.assertGreaterEqual(len(badge_svgs), 2)
         self.assertGreaterEqual(len(og_svgs), 1)
-        for path in badge_svgs + og_svgs:
+        for path in all_svgs:
             with self.subTest(svg=path.relative_to(ROOT).as_posix()):
-                root = ET.fromstring(path.read_text(encoding="utf-8"))
+                raw_text = path.read_text(encoding="utf-8")
+                self.assertIsNone(
+                    _SVG_ACTIVE_RAW_RE.search(raw_text),
+                    f"Active or external SVG construct detected in {path}",
+                )
+                root = ET.fromstring(raw_text)
                 self.assertTrue(
                     root.tag == "svg" or root.tag.endswith("}svg"),
                     f"Expected <svg> root in {path}, got {root.tag}",
                 )
                 self.assertTrue(root.attrib.get("viewBox") or root.attrib.get("width"))
+                for elem in root.iter():
+                    local_tag = elem.tag.rsplit("}", 1)[-1].lower()
+                    self.assertNotIn(
+                        local_tag,
+                        {"script", "foreignobject"},
+                        f"Disallowed <{local_tag}> element in {path}",
+                    )
+                    for attr_name, attr_val in elem.attrib.items():
+                        local_attr = attr_name.rsplit("}", 1)[-1].lower()
+                        self.assertFalse(
+                            local_attr.startswith("on"),
+                            f"Disallowed event handler attribute {local_attr!r} in {path}",
+                        )
+                        val_lower = attr_val.strip().lower()
+                        self.assertNotIn(
+                            "javascript:",
+                            val_lower,
+                            f"Disallowed javascript: URI in {path}",
+                        )
+                        if local_attr in {"href", "src"}:
+                            self.assertFalse(
+                                val_lower.startswith(("http://", "https://", "//", "javascript:", "data:")),
+                                f"Disallowed external/active {local_attr}={attr_val!r} in {path}",
+                            )
+
+    def test_json_and_xml_files_contain_no_local_paths_or_credentials(self):
+        data_files = (
+            sorted(DATA_V1.glob("*.json"))
+            + sorted(FEEDS_DIR.glob("*.json"))
+            + sorted(FEEDS_DIR.glob("*.xml"))
+        )
+        self.assertGreaterEqual(len(data_files), 8)
+        for path in data_files:
+            with self.subTest(file=path.relative_to(ROOT).as_posix()):
+                text = path.read_text(encoding="utf-8")
+                self.assertIsNone(
+                    _LOCAL_PATH_RE.search(text),
+                    f"Local filesystem path leaked in {path}",
+                )
+                self.assertIsNone(
+                    _CREDENTIAL_PREFIX_RE.search(text),
+                    f"Credential-shaped token prefix found in {path}",
+                )
+                self.assertNotIn(
+                    "meltonia-card-atlas",
+                    text,
+                    f"Private repository name leaked in {path}",
+                )
 
     def test_citation_cff_metadata(self):
         citation_path = ROOT / "CITATION.cff"
@@ -188,6 +295,98 @@ class DatasetIntegrityTest(unittest.TestCase):
         self.assertEqual(payload["totals"]["printings"], summary["totals"]["printings"])
         self.assertEqual(payload["ghostIndex"]["published"], ghost["counts"]["published"])
         self.assertEqual(len(payload["ghostIndex"]["cases"]), len(ghost["cases"]))
+
+    def test_example_client_security_guards(self):
+        client = _load_example_client_module()
+
+        # SSRF / unsafe URL rejection
+        for bad_url in (
+            "http://raw.githubusercontent.com/meltoniallc/spurs-open-data/main/data/v1",
+            "file:///etc/passwd",
+            "https://127.0.0.1/data/v1",
+            "https://localhost/data/v1",
+            "https://169.254.169.254/latest/meta-data",
+            "https://[::1]/data/v1",
+            "https://10.0.0.1/data/v1",
+            "https://user:pass@raw.githubusercontent.com/data/v1",
+            "https://raw.githubusercontent.com/data/v1?x=1",
+            "https://raw.githubusercontent.com/data/v1#frag",
+            "https://2130706433/data/v1",
+            "https://internal-host/data/v1",
+        ):
+            with self.subTest(bad_url=bad_url):
+                with self.assertRaises(ValueError):
+                    client._validate_remote_url(bad_url)
+
+        # Invalid timeouts rejected
+        for bad_timeout in (0.0, -5.0, float("nan"), float("inf"), True):
+            with self.assertRaises(ValueError):
+                client._fetch_remote_json(client.DEFAULT_BASE_URL, "summary.json", bad_timeout)
+
+        # DNS resolution to private IP rejected
+        fake_loopback = [(socket.AF_INET, socket.SOCK_STREAM, 6, "", ("127.0.0.1", 443))]
+        with mock.patch.object(client.socket, "getaddrinfo", return_value=fake_loopback):
+            with self.assertRaises(ValueError):
+                client._fetch_remote_json("https://example.com/data/v1", "summary.json", 5.0)
+
+        # Oversized remote response rejected
+        fake_public = [(socket.AF_INET, socket.SOCK_STREAM, 6, "", ("93.184.216.34", 443))]
+
+        class _FakeResp(io.BytesIO):
+            headers = {}
+
+            def geturl(self):
+                return "https://example.com/data/v1/summary.json"
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc):
+                return False
+
+        class _FakeOpener:
+            def open(self, req, timeout=None):
+                return _FakeResp(b"{" + b" " * (client.MAX_JSON_BYTES + 16) + b"}")
+
+        with (
+            mock.patch.object(client.socket, "getaddrinfo", return_value=fake_public),
+            mock.patch.object(client.urllib.request, "build_opener", return_value=_FakeOpener()),
+        ):
+            with self.assertRaises(ValueError):
+                client._fetch_remote_json("https://example.com/data/v1", "summary.json", 5.0)
+
+        # Redirect to HTTP or loopback rejected by _SafeRedirectHandler
+        handler = client._SafeRedirectHandler()
+        req = client.urllib.request.Request("https://example.com/data/v1/summary.json")
+        for bad_redir in ("http://example.com/x", "https://127.0.0.1/x", "https://169.254.169.254/x"):
+            with self.assertRaises(ValueError):
+                handler.redirect_request(req, None, 302, "Found", {}, bad_redir)
+
+        # Local symlink and oversized file rejected
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            real = tmp_dir / "real.json"
+            real.write_text('{"ok": true}', encoding="utf-8")
+            link = tmp_dir / "summary.json"
+            symlink_created = False
+            if os.name == "posix":
+                os.symlink(real, link)
+                symlink_created = True
+            else:
+                try:
+                    os.symlink(real, link)
+                    symlink_created = True
+                except OSError:
+                    symlink_created = False
+            if symlink_created:
+                with self.assertRaises(ValueError):
+                    client._load_local_json(tmp_dir, "summary.json")
+
+            big = tmp_dir / "big.json"
+            big.write_bytes(b"{" + b" " * 32 + b"}")
+            with mock.patch.object(client, "MAX_JSON_BYTES", 10):
+                with self.assertRaises(ValueError):
+                    client._load_local_json(tmp_dir, "big.json")
 
 
 if __name__ == "__main__":

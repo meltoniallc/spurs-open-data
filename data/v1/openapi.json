@@ -5,7 +5,7 @@
     "title": "Meltonia SPURS Checklist Public Data API",
     "version": "2026.12.13-manufacturer.12-a4ca5b936414",
     "summary": "Read-only static JSON datasets for San Antonio Spurs basketball card checklists, Ghost Index evidence ledgers, and the 476-term Hobby Atlas glossary.",
-    "description": "Versioned static JSON endpoints published by the `meltonia-card-atlas` pipeline.\n\n### Buyer vs. Reference Surfaces\n- Canonical live buyer-facing checklist: `https://www.meltonia.com/pages/checklist` (covering Victor Wembanyama, Stephon Castle, Dylan Harper, and Carter Bryant).\n- Canonical live Ghost Index: `https://www.meltonia.com/pages/ghost-index`.\n- Canonical live Card Guide & Glossary: `https://www.meltonia.com/pages/guide`.\n\n### Stable `catalog_item_id` Grammar & Legacy Aliases\n- Canonical printings use deterministic colon-delimited identifiers (`{playerId}:{releaseId}:{subset-or-title}:{card-number}:{printing}`), anchored in HTML as `#cid-{catalog_item_id}` and deep-linked via `?card={catalog_item_id}`.\n- Historical unprefixed identifiers remain resolvable via `/data/catalogs/id-aliases.json` (`legacyId -> canonicalId`).\n\n### Null-Means-Unknown Doctrine\n- Unsourced print runs, serial limits, grader populations, physical sightings, and case assessments are published explicitly as `null` or `not_assessed` — never invented as `0` or inferred from missing data.",
+    "description": "Versioned static JSON endpoints published by Meltonia in the public `meltoniallc/spurs-open-data` repository.\n\n### Buyer vs. Reference Surfaces\n- Canonical live buyer-facing checklist: `https://www.meltonia.com/pages/checklist` (covering Victor Wembanyama, Stephon Castle, Dylan Harper, and Carter Bryant).\n- Canonical live Ghost Index: `https://www.meltonia.com/pages/ghost-index`.\n- Canonical live Card Guide & Glossary: `https://www.meltonia.com/pages/guide`.\n\n### Stable `catalog_item_id` Grammar\n- Canonical printings use deterministic colon-delimited identifiers (`{playerId}:{releaseId}:{subset-or-title}:{card-number}:{printing}`), anchored in HTML as `#cid-{catalog_item_id}` and deep-linked via `?card={catalog_item_id}`.\n\n### Null-Means-Unknown Doctrine\n- Unsourced print runs, serial limits, grader populations, physical sightings, and case assessments are published explicitly as `null` or `not_assessed` — never invented as `0` or inferred from missing data.",
     "contact": {
       "name": "Meltonia",
       "url": "https://www.meltonia.com/pages/contact"
@@ -26,15 +26,7 @@
   "tags": [
     {
       "name": "v1",
-      "description": "Versioned public summary, releases, Ghost Index, and glossary endpoints"
-    },
-    {
-      "name": "catalogs",
-      "description": "Per-player catalog indexes, release chunks, and legacy ID alias maps"
-    },
-    {
-      "name": "storefront",
-      "description": "Public matched storefront inventory and population ledgers"
+      "description": "Versioned public summary, releases, Ghost Index, glossary, and OpenAPI schema endpoints hosted in spurs-open-data"
     }
   ],
   "paths": {
@@ -142,172 +134,6 @@
           }
         }
       }
-    },
-    "/data/catalogs/index.json": {
-      "get": {
-        "operationId": "getCatalogIndex",
-        "tags": [
-          "catalogs"
-        ],
-        "summary": "Top-level catalog manifest and per-player content hashes",
-        "responses": {
-          "200": {
-            "description": "Catalog index JSON",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/data/catalogs/id-aliases.json": {
-      "get": {
-        "operationId": "getCatalogIdAliases",
-        "tags": [
-          "catalogs"
-        ],
-        "summary": "Legacy-to-canonical catalog_item_id alias map",
-        "description": "Maps historical four-segment identifiers to current player-prefixed canonical `catalog_item_id` values.",
-        "responses": {
-          "200": {
-            "description": "Key-value map of legacy catalog IDs to canonical IDs",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/IdAliasesMap"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/data/catalogs/{playerId}/index.json": {
-      "get": {
-        "operationId": "getPlayerCatalogIndex",
-        "tags": [
-          "catalogs"
-        ],
-        "summary": "Player manifest and search index",
-        "parameters": [
-          {
-            "name": "playerId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "$ref": "#/components/schemas/PlayerId"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Player catalog manifest and search rows",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/data/catalogs/{playerId}/releases/{releaseId}.json": {
-      "get": {
-        "operationId": "getReleaseChunk",
-        "tags": [
-          "catalogs"
-        ],
-        "summary": "Individual release printings chunk",
-        "parameters": [
-          {
-            "name": "playerId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "$ref": "#/components/schemas/PlayerId"
-            }
-          },
-          {
-            "name": "releaseId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "pattern": "^[a-z0-9-]+$"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Release printings payload",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/data/products/index.json": {
-      "get": {
-        "operationId": "getMatchedProducts",
-        "tags": [
-          "storefront"
-        ],
-        "summary": "Public matched meltonia.com storefront listings keyed by catalog_item_id",
-        "responses": {
-          "200": {
-            "description": "Public storefront product map (handle, title, url, price, currency, available, graded, image only)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/data/pop/{playerId}.json": {
-      "get": {
-        "operationId": "getPlayerPopLedger",
-        "tags": [
-          "storefront"
-        ],
-        "summary": "Population ledger for a player (unsourced values remain null or empty)",
-        "parameters": [
-          {
-            "name": "playerId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "$ref": "#/components/schemas/PlayerId"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Population ledger payload",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object"
-                }
-              }
-            }
-          }
-        }
-      }
     }
   },
   "components": {
@@ -322,18 +148,12 @@
       },
       "CatalogItemId": {
         "type": "string",
-        "description": "Stable colon-delimited printing identifier (`{playerId}:{releaseId}:{subset-or-title}:{card-number}:{printing}`). Legacy aliases resolve via `/data/catalogs/id-aliases.json`.",
+        "description": "Stable colon-delimited printing identifier (`{playerId}:{releaseId}:{subset-or-title}:{card-number}:{printing}`).",
         "pattern": "^[a-z0-9-]+(?::[a-z0-9-]+)+$",
         "examples": [
           "victor-wembanyama:elite:next-up:3:base",
           "dylan-harper:2025-26-topps-chrome:radiating-rookies:rr-2:insert:tcdb-32810509"
         ]
-      },
-      "IdAliasesMap": {
-        "type": "object",
-        "additionalProperties": {
-          "$ref": "#/components/schemas/CatalogItemId"
-        }
       },
       "SummaryResponse": {
         "type": "object",
