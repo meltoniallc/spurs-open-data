@@ -3,7 +3,7 @@
 [![CI](https://github.com/meltoniallc/spurs-open-data/actions/workflows/ci.yml/badge.svg)](https://github.com/meltoniallc/spurs-open-data/actions/workflows/ci.yml)
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](LICENSE)
 
-![SPURS Checklist: 7,090 printings · 211 sets](badges/spurs-checklist-count.svg)
+![SPURS Checklist: 7,215 printings · 228 sets](badges/spurs-checklist-count.svg)
 ![Ghost Index: 9 published cases](badges/ghost-index-cases.svg)
 
 **Evidence-led CC-BY-4.0 open dataset for San Antonio Spurs basketball cards: structured checklists, Ghost Index research dossiers, the 476-term Hobby Atlas glossary, an OpenAPI 3.1 schema, and RSS 2.0 / JSON Feed 1.1 feeds.**
@@ -12,15 +12,15 @@ Published by [Meltonia](https://www.meltonia.com). Zero personally identifiable 
 
 ## Verified Dataset Snapshot
 
-Read directly from [`data/v1/summary.json`](data/v1/summary.json) (catalog version `2026.12.13-manufacturer.12-a4ca5b936414`, generated `2026-12-13T00:00:00.000Z`):
+Read directly from [`data/v1/summary.json`](data/v1/summary.json) (catalog version `2026.12.13-manufacturer.12-883a761fd743`, generated `2026-12-13T00:00:00.000Z`):
 
 | Metric | Verified Count | Source File |
 | --- | ---: | --- |
-| **Cataloged Printings** | **7,090** | [`data/v1/summary.json`](data/v1/summary.json), [`data/v1/releases.json`](data/v1/releases.json) |
-| **Unique Designs** | **4,868** | [`data/v1/summary.json`](data/v1/summary.json), [`data/v1/releases.json`](data/v1/releases.json) |
-| **Cataloged Releases** | **211** | [`data/v1/releases.json`](data/v1/releases.json) |
-| **Structured Player Catalogs** | **3** | Victor Wembanyama (`93` releases / `2,746` printings), Dylan Harper (`70` / `3,432`), Stephon Castle (`48` / `912`) |
-| **2026–27 Season Spotlight** | **114** printings | `2` unique releases (`2026-27-topps`, `2026-27-topps-hoops`), `6` player-release entries |
+| **Cataloged Printings** | **7,215** | [`data/v1/summary.json`](data/v1/summary.json), [`data/v1/releases.json`](data/v1/releases.json) |
+| **Unique Designs** | **4,993** | [`data/v1/summary.json`](data/v1/summary.json), [`data/v1/releases.json`](data/v1/releases.json) |
+| **Cataloged Releases** | **228** | [`data/v1/releases.json`](data/v1/releases.json) |
+| **Structured Player Catalogs** | **3** | Victor Wembanyama (`100` releases / `2,810` printings), Dylan Harper (`73` / `3,457`), Stephon Castle (`55` / `948`) |
+| **2026–27 Season Spotlight** | **174** printings | `4` unique releases (`2026-27-topps`, `2026-27-topps-chrome`, `2026-27-topps-hoops`, `2026-27-topps-now`), `12` player-release entries |
 | **Ghost Index Dossiers** | **10** tracked | `9` published cases (`6` SSP set family, `3` classification not established) + `1` unpublished candidate ([`data/v1/ghost-index.json`](data/v1/ghost-index.json)) |
 | **Hobby Atlas Glossary Terms** | **476** | [`data/v1/glossary.json`](data/v1/glossary.json) |
 | **Matched Storefront References** | **80** | Public in-stock linked storefront matches (`totals.inStockLinked`) |
@@ -41,7 +41,7 @@ Unsourced print runs, serial limits, grader populations, physical sightings, and
 ### Versioned JSON API & OpenAPI 3.1 (`data/v1/`)
 
 - [`data/v1/summary.json`](data/v1/summary.json) — Top-level counts, player summaries, season breakdown, 2026–27 spotlight, and Ghost Index totals.
-- [`data/v1/releases.json`](data/v1/releases.json) — All 211 player-release entries sorted newest-first with counts, verification status, and source links.
+- [`data/v1/releases.json`](data/v1/releases.json) — All 228 player-release entries sorted newest-first with counts, verification status, and source links.
 - [`data/v1/ghost-index.json`](data/v1/ghost-index.json) — Unified Ghost Index evidence ledger separating 9 published cases and 1 unpublished candidate.
 - [`data/v1/glossary.json`](data/v1/glossary.json) — 476-term Meltonia Hobby Atlas glossary with canonical `#term-{id}` anchors.
 - [`data/v1/openapi.json`](data/v1/openapi.json) — OpenAPI 3.1.0 machine-readable schema.
@@ -52,10 +52,12 @@ Unsourced print runs, serial limits, grader populations, physical sightings, and
 - **Releases (JSON Feed 1.1):** [`feeds/releases.json`](feeds/releases.json) (`https://raw.githubusercontent.com/meltoniallc/spurs-open-data/main/feeds/releases.json`)
 - **Ghost Index Cases (RSS 2.0):** [`feeds/ghost-index.xml`](feeds/ghost-index.xml) (`https://raw.githubusercontent.com/meltoniallc/spurs-open-data/main/feeds/ghost-index.xml`)
 
-### Badges & Open Graph Previews (`badges/`, `og/`)
+### Badges, Open Graph Previews, Checksums & LLM Discovery
 
 - [`badges/spurs-checklist-count.svg`](badges/spurs-checklist-count.svg) & [`badges/ghost-index-cases.svg`](badges/ghost-index-cases.svg)
 - [`og/`](og/) — 12 static SVG preview cards (3 player summaries + 9 published Ghost Index dossiers)
+- [`SHA256SUMS`](SHA256SUMS) — Deterministic SHA-256 checksum manifest covering all 22 published JSON, feed, badge, and OG SVG artifacts
+- [`llms.txt`](llms.txt) — Machine-readable LLM discovery index for this open dataset
 
 ## Quickstart
 

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "apiVersion": "v1",
   "name": "SPURS Checklist Public Data API",
-  "catalogVersion": "2026.12.13-manufacturer.12-a4ca5b936414",
+  "catalogVersion": "2026.12.13-manufacturer.12-883a761fd743",
   "generatedAt": "2026-12-13T00:00:00.000Z",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "doctrine": "Evidence-led catalog. Unsourced counts, serial runs, populations, sightings, and case assessments remain null or explicitly unestablished, never invented.",
@@ -25,9 +25,6 @@
     "ghostIndex": "/data/v1/ghost-index.json",
     "glossary": "/data/v1/glossary.json",
     "openapi": "/data/v1/openapi.json",
-    "catalogIndex": "/data/catalogs/index.json",
-    "idAliases": "/data/catalogs/id-aliases.json",
-    "products": "/data/products/index.json",
     "feeds": {
       "releasesRss": "/feeds/releases.xml",
       "releasesJson": "/feeds/releases.json",
@@ -36,38 +33,39 @@
     "badges": {
       "spursChecklistCount": "/badges/spurs-checklist-count.svg",
       "ghostIndexCases": "/badges/ghost-index-cases.svg"
-    },
-    "developers": "/developers"
+    }
   },
   "totals": {
     "players": 3,
-    "releases": 211,
-    "printings": 7090,
-    "designs": 4868,
+    "releases": 228,
+    "printings": 7215,
+    "designs": 4993,
     "inStockLinked": 80,
     "matchedProducts": 80,
     "glossaryTerms": 476
   },
   "spotlight2026_27": {
     "season": "2026-27",
-    "releaseEntries": 6,
+    "releaseEntries": 12,
     "uniqueReleases": [
       "2026-27-topps",
-      "2026-27-topps-hoops"
+      "2026-27-topps-chrome",
+      "2026-27-topps-hoops",
+      "2026-27-topps-now"
     ],
-    "printingCount": 114,
+    "printingCount": 174,
     "byPlayer": {
       "victor-wembanyama": {
-        "releaseCount": 2,
-        "printingCount": 50
+        "releaseCount": 4,
+        "printingCount": 86
       },
       "dylan-harper": {
-        "releaseCount": 2,
-        "printingCount": 35
+        "releaseCount": 4,
+        "printingCount": 44
       },
       "stephon-castle": {
-        "releaseCount": 2,
-        "printingCount": 29
+        "releaseCount": 4,
+        "printingCount": 44
       }
     },
     "releases": [
@@ -95,6 +93,29 @@
         ]
       },
       {
+        "id": "2026-27-topps-chrome",
+        "name": "2026–27 Topps Chrome Basketball",
+        "manufacturer": "Topps",
+        "printingCount": 47,
+        "players": [
+          {
+            "playerId": "victor-wembanyama",
+            "player": "Victor Wembanyama",
+            "itemCount": 28
+          },
+          {
+            "playerId": "stephon-castle",
+            "player": "Stephon Castle",
+            "itemCount": 13
+          },
+          {
+            "playerId": "dylan-harper",
+            "player": "Dylan Harper",
+            "itemCount": 6
+          }
+        ]
+      },
+      {
         "id": "2026-27-topps-hoops",
         "name": "2026–27 Topps Hoops Basketball",
         "manufacturer": "Topps",
@@ -116,6 +137,29 @@
             "itemCount": 14
           }
         ]
+      },
+      {
+        "id": "2026-27-topps-now",
+        "name": "2026–27 NBA Topps NOW Basketball",
+        "manufacturer": "Topps",
+        "printingCount": 13,
+        "players": [
+          {
+            "playerId": "victor-wembanyama",
+            "player": "Victor Wembanyama",
+            "itemCount": 8
+          },
+          {
+            "playerId": "stephon-castle",
+            "player": "Stephon Castle",
+            "itemCount": 2
+          },
+          {
+            "playerId": "dylan-harper",
+            "player": "Dylan Harper",
+            "itemCount": 3
+          }
+        ]
       }
     ]
   },
@@ -125,15 +169,15 @@
       "player": "Victor Wembanyama",
       "catalogNumber": "1",
       "season": "Pre-NBA through 2025–26",
-      "releaseCount": 93,
-      "designCount": 1160,
-      "itemCount": 2746,
-      "reviewItemCount": 744,
-      "unknownSerialCount": 550,
+      "releaseCount": 100,
+      "designCount": 1224,
+      "itemCount": 2810,
+      "reviewItemCount": 808,
+      "unknownSerialCount": 614,
       "inStockCount": 40,
-      "spotlight2026_27Releases": 2,
-      "spotlight2026_27Printings": 50,
-      "contentHash": "da1beb784544802fdab3efec0cc68a66000c608737ec108992c2bc267ce11189",
+      "spotlight2026_27Releases": 4,
+      "spotlight2026_27Printings": 86,
+      "contentHash": "87f4b76530db102ef7bda764d0507daceb7646dcdb69a5e84f3a2f84bcfc3744",
       "liveChecklistUrl": "https://www.meltonia.com/pages/checklist#victor-wembanyama",
       "shopCollectionUrl": "https://www.meltonia.com/collections/wemby",
       "catalogIndexUrl": "/data/catalogs/victor-wembanyama/index.json",
@@ -144,15 +188,15 @@
       "player": "Dylan Harper",
       "catalogNumber": "2",
       "season": "2022–26",
-      "releaseCount": 70,
-      "designCount": 3432,
-      "itemCount": 3432,
-      "reviewItemCount": 368,
-      "unknownSerialCount": 360,
+      "releaseCount": 73,
+      "designCount": 3457,
+      "itemCount": 3457,
+      "reviewItemCount": 393,
+      "unknownSerialCount": 385,
       "inStockCount": 11,
-      "spotlight2026_27Releases": 2,
-      "spotlight2026_27Printings": 35,
-      "contentHash": "ea1c641682626213a916015c7be1cf535115128dc88bca1da11fa2fa648e6536",
+      "spotlight2026_27Releases": 4,
+      "spotlight2026_27Printings": 44,
+      "contentHash": "4178dd169ec4dab325c7e0347485af3f1990bf100b1939981527900996ce7166",
       "liveChecklistUrl": "https://www.meltonia.com/pages/checklist#dylan-harper",
       "shopCollectionUrl": "https://www.meltonia.com/collections/dylan-harper",
       "catalogIndexUrl": "/data/catalogs/dylan-harper/index.json",
@@ -163,15 +207,15 @@
       "player": "Stephon Castle",
       "catalogNumber": "5",
       "season": "Pre-NBA through 2025–26",
-      "releaseCount": 48,
-      "designCount": 276,
-      "itemCount": 912,
-      "reviewItemCount": 900,
-      "unknownSerialCount": 198,
+      "releaseCount": 55,
+      "designCount": 312,
+      "itemCount": 948,
+      "reviewItemCount": 936,
+      "unknownSerialCount": 234,
       "inStockCount": 29,
-      "spotlight2026_27Releases": 2,
-      "spotlight2026_27Printings": 29,
-      "contentHash": "648850adac6c50fb55eef55737b5fafe25ee8bc1227113a58a77520435382a5e",
+      "spotlight2026_27Releases": 4,
+      "spotlight2026_27Printings": 44,
+      "contentHash": "010748c5d2e6b4089518cd95ed0640868cd486e4e8d7ef7cdefd0a50e44f6aa5",
       "liveChecklistUrl": "https://www.meltonia.com/pages/checklist#stephon-castle",
       "shopCollectionUrl": "https://www.meltonia.com/collections/stephon-castle",
       "catalogIndexUrl": "/data/catalogs/stephon-castle/index.json",
@@ -181,41 +225,41 @@
   "bySeason": [
     {
       "season": "2026-27",
-      "releaseCount": 6,
-      "printingCount": 114,
-      "designCount": 114,
+      "releaseCount": 12,
+      "printingCount": 174,
+      "designCount": 174,
       "byPlayer": {
         "victor-wembanyama": {
-          "releaseCount": 2,
-          "printingCount": 50
+          "releaseCount": 4,
+          "printingCount": 86
         },
         "dylan-harper": {
-          "releaseCount": 2,
-          "printingCount": 35
+          "releaseCount": 4,
+          "printingCount": 44
         },
         "stephon-castle": {
-          "releaseCount": 2,
-          "printingCount": 29
+          "releaseCount": 4,
+          "printingCount": 44
         }
       }
     },
     {
       "season": "2025-26",
-      "releaseCount": 82,
-      "printingCount": 2549,
-      "designCount": 2549,
+      "releaseCount": 93,
+      "printingCount": 2614,
+      "designCount": 2614,
       "byPlayer": {
         "victor-wembanyama": {
-          "releaseCount": 25,
-          "printingCount": 447
+          "releaseCount": 30,
+          "printingCount": 475
         },
         "dylan-harper": {
-          "releaseCount": 34,
-          "printingCount": 1995
+          "releaseCount": 35,
+          "printingCount": 2011
         },
         "stephon-castle": {
-          "releaseCount": 23,
-          "printingCount": 107
+          "releaseCount": 28,
+          "printingCount": 128
         }
       }
     },

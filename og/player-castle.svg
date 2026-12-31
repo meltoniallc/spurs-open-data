@@ -38,22 +38,22 @@
     <rect width="252" height="154" rx="12" fill="#121316" stroke="#2a2d34" stroke-width="1.5"/>
     <rect x="0" y="0" width="252" height="3" rx="1.5" fill="#d4af37"/>
     <text x="22" y="36" fill="#9ea3ad" font-family="DM Mono,ui-monospace,Menlo,monospace" font-size="12" letter-spacing="1.6">CATALOGED PRINTINGS</text>
-    <text x="22" y="96" fill="#d4af37" font-family="Bebas Neue,Impact,Arial Narrow,sans-serif" font-size="52" letter-spacing="1.5">912</text>
-    <text x="22" y="130" fill="#c4c8d0" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="14">276 base designs</text>
+    <text x="22" y="96" fill="#d4af37" font-family="Bebas Neue,Impact,Arial Narrow,sans-serif" font-size="52" letter-spacing="1.5">948</text>
+    <text x="22" y="130" fill="#c4c8d0" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="14">312 base designs</text>
   </g>
   <g transform="translate(336, 356)">
     <rect width="252" height="154" rx="12" fill="#121316" stroke="#2a2d34" stroke-width="1.5"/>
     <rect x="0" y="0" width="252" height="3" rx="1.5" fill="#f5f2eb"/>
     <text x="22" y="36" fill="#9ea3ad" font-family="DM Mono,ui-monospace,Menlo,monospace" font-size="12" letter-spacing="1.6">RELEASES</text>
-    <text x="22" y="96" fill="#f5f2eb" font-family="Bebas Neue,Impact,Arial Narrow,sans-serif" font-size="52" letter-spacing="1.5">48</text>
+    <text x="22" y="96" fill="#f5f2eb" font-family="Bebas Neue,Impact,Arial Narrow,sans-serif" font-size="52" letter-spacing="1.5">55</text>
     <text x="22" y="130" fill="#c4c8d0" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="14">Pre-NBA through 2025–26 coverage</text>
   </g>
   <g transform="translate(612, 356)">
     <rect width="252" height="154" rx="12" fill="#121316" stroke="#2a2d34" stroke-width="1.5"/>
     <rect x="0" y="0" width="252" height="3" rx="1.5" fill="#18c3b4"/>
     <text x="22" y="36" fill="#9ea3ad" font-family="DM Mono,ui-monospace,Menlo,monospace" font-size="12" letter-spacing="1.6">2026–27 SPOTLIGHT</text>
-    <text x="22" y="96" fill="#18c3b4" font-family="Bebas Neue,Impact,Arial Narrow,sans-serif" font-size="52" letter-spacing="1.5">29</text>
-    <text x="22" y="130" fill="#c4c8d0" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="14">2 Topps releases</text>
+    <text x="22" y="96" fill="#18c3b4" font-family="Bebas Neue,Impact,Arial Narrow,sans-serif" font-size="52" letter-spacing="1.5">44</text>
+    <text x="22" y="130" fill="#c4c8d0" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="14">4 Topps releases</text>
   </g>
   <g transform="translate(888, 356)">
     <rect width="252" height="154" rx="12" fill="#121316" stroke="#2a2d34" stroke-width="1.5"/>

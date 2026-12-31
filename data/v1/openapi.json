@@ -3,7 +3,7 @@
   "jsonSchemaDialect": "https://json-schema.org/draft/2020-12/schema",
   "info": {
     "title": "Meltonia SPURS Checklist Public Data API",
-    "version": "2026.12.13-manufacturer.12-a4ca5b936414",
+    "version": "2026.12.13-manufacturer.12-883a761fd743",
     "summary": "Read-only static JSON datasets for San Antonio Spurs basketball card checklists, Ghost Index evidence ledgers, and the 476-term Hobby Atlas glossary.",
     "description": "Versioned static JSON endpoints published by Meltonia in the public `meltoniallc/spurs-open-data` repository.\n\n### Buyer vs. Reference Surfaces\n- Canonical live buyer-facing checklist: `https://www.meltonia.com/pages/checklist` (covering Victor Wembanyama, Stephon Castle, Dylan Harper, and Carter Bryant).\n- Canonical live Ghost Index: `https://www.meltonia.com/pages/ghost-index`.\n- Canonical live Card Guide & Glossary: `https://www.meltonia.com/pages/guide`.\n\n### Stable `catalog_item_id` Grammar\n- Canonical printings use deterministic colon-delimited identifiers (`{playerId}:{releaseId}:{subset-or-title}:{card-number}:{printing}`), anchored in HTML as `#cid-{catalog_item_id}` and deep-linked via `?card={catalog_item_id}`.\n\n### Null-Means-Unknown Doctrine\n- Unsourced print runs, serial limits, grader populations, physical sightings, and case assessments are published explicitly as `null` or `not_assessed` — never invented as `0` or inferred from missing data.",
     "contact": {

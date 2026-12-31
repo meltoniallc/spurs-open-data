@@ -4,6 +4,25 @@ All notable dataset snapshots and schema updates to `spurs-open-data` will be do
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Dataset releases use calendar version tags matching the catalog snapshot date (`vYYYY.MM.DD`).
 
+## [Unreleased] - 2026-12-31
+
+Refreshed public dataset to catalog snapshot `2026.12.13-manufacturer.12-883a761fd743` (generated `2026-12-13T00:00:00.000Z`).
+
+### Changed
+
+- **Versioned JSON dataset (`data/v1/`)**:
+  - Updated `data/v1/summary.json` and `data/v1/releases.json` from **7,090** printings / **211** releases / **4,868** designs to **7,215** cataloged printings across **228** releases and **4,993** unique designs covering Victor Wembanyama (`100` releases / `2,810` printings), Dylan Harper (`73` / `3,457`), and Stephon Castle (`55` / `948`).
+  - Expanded the 2026–27 Season Spotlight from `114` printings (`2` unique releases) to **174** printings across `4` unique releases (`2026-27-topps`, `2026-27-topps-chrome`, `2026-27-topps-hoops`, `2026-27-topps-now`) and `12` player-release entries, plus added newly verified 2025–26 Topps and Bowman Sapphire entries.
+  - Updated `data/v1/glossary.json` (`sourceMd5: 1ca4cf48bad3a920c137811df27b5a86`) with enriched collector nuance notes across the 476 Hobby Atlas terms.
+  - Refreshed `data/v1/ghost-index.json`, `data/v1/openapi.json`, RSS 2.0 / JSON Feed 1.1 feeds (`feeds/`), status badges (`badges/`), and player Open Graph preview SVGs (`og/`).
+- **Validation suite (`tests/test_dataset_integrity.py`)**:
+  - Replaced hardcoded snapshot printing counts with dynamic assertions against `data/v1/summary.json` so future catalog refreshes validate strictly without brittle literals.
+
+### Added
+
+- Deterministic `SHA256SUMS` checksum manifest covering all 22 published JSON, feed, badge, and OG SVG artifacts, verified in CI.
+- Public LLM discovery index (`llms.txt`) synchronized with `data/v1/summary.json`.
+
 ## [2026.12.13] - 2026-12-29
 
 Initial public CC-BY-4.0 release of `spurs-open-data` for catalog snapshot `2026.12.13-manufacturer.12-a4ca5b936414` (generated `2026-12-13T00:00:00.000Z`).

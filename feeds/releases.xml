@@ -3,7 +3,7 @@
   <channel>
     <title>Meltonia SPURS Checklist — Catalog Releases</title>
     <link>https://www.meltonia.com/pages/checklist</link>
-    <description>Evidence-led basketball card releases for Victor Wembanyama, Stephon Castle, and Dylan Harper (catalog 2026.12.13-manufacturer.12-a4ca5b936414). Sorted newest-first; unsourced fields remain null.</description>
+    <description>Evidence-led basketball card releases for Victor Wembanyama, Stephon Castle, and Dylan Harper (catalog 2026.12.13-manufacturer.12-883a761fd743). Sorted newest-first; unsourced fields remain null.</description>
     <language>en-us</language>
     <lastBuildDate>Sun, 13 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://raw.githubusercontent.com/meltoniallc/spurs-open-data/main/feeds/releases.xml" rel="self" type="application/rss+xml" />
@@ -35,6 +35,33 @@
       <description>Dylan Harper checklist for 2026–27 Topps Basketball (2026-27 · Topps): 21 cataloged printings across 21 designs · status: review. Topps&apos; official product page and checklist document this 2026–27 release and the player-specific designs recorded here. Checklist entries are documented as designs; no unlisted parallel matrix, serial limit, print run, or individual physical copy is inferred.</description>
     </item>
     <item>
+      <title>2026–27 Topps Chrome Basketball — Victor Wembanyama (28 printings)</title>
+      <link>https://www.meltonia.com/pages/checklist?release=2026-27-topps-chrome#victor-wembanyama</link>
+      <guid isPermaLink="false">spurs-checklist:release:victor-wembanyama:2026-27-topps-chrome</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <category>2026-27</category>
+      <category>Victor Wembanyama</category>
+      <description>Victor Wembanyama checklist for 2026–27 Topps Chrome Basketball (2026-27 · Topps): 28 cataloged printings across 28 designs · status: review. Secondary checklist from Checklist Insider (published Dec 21–23, 2026; FDI Jan 22, 2027). Records verified Victor Wembanyama designs pending direct Topps PDF parse; unlisted refractor/parallel matrices remain separate.</description>
+    </item>
+    <item>
+      <title>2026–27 Topps Chrome Basketball — Stephon Castle (13 printings)</title>
+      <link>https://www.meltonia.com/pages/checklist?release=2026-27-topps-chrome#stephon-castle</link>
+      <guid isPermaLink="false">spurs-checklist:release:stephon-castle:2026-27-topps-chrome</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <category>2026-27</category>
+      <category>Stephon Castle</category>
+      <description>Stephon Castle checklist for 2026–27 Topps Chrome Basketball (2026-27 · Topps): 13 cataloged printings across 13 designs · status: review. Secondary checklist from Checklist Insider (published Dec 21–23, 2026; FDI Jan 22, 2027). Records verified Stephon Castle designs pending direct Topps PDF parse; unlisted refractor/parallel matrices remain separate.</description>
+    </item>
+    <item>
+      <title>2026–27 Topps Chrome Basketball — Dylan Harper (6 printings)</title>
+      <link>https://www.meltonia.com/pages/checklist?release=2026-27-topps-chrome#dylan-harper</link>
+      <guid isPermaLink="false">spurs-checklist:release:dylan-harper:2026-27-topps-chrome</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <category>2026-27</category>
+      <category>Dylan Harper</category>
+      <description>Dylan Harper checklist for 2026–27 Topps Chrome Basketball (2026-27 · Topps): 6 cataloged printings across 6 designs · status: review. Secondary checklist from Checklist Insider (published Dec 21–23, 2026; FDI Jan 22, 2027). Records verified Dylan Harper designs pending direct Topps PDF parse; unlisted refractor/parallel matrices remain separate.</description>
+    </item>
+    <item>
       <title>2026–27 Topps Hoops Basketball — Victor Wembanyama (20 printings)</title>
       <link>https://www.meltonia.com/pages/checklist?release=2026-27-topps-hoops#victor-wembanyama</link>
       <guid isPermaLink="false">spurs-checklist:release:victor-wembanyama:2026-27-topps-hoops</guid>
@@ -62,6 +89,33 @@
       <description>Dylan Harper checklist for 2026–27 Topps Hoops Basketball (2026-27 · Topps): 14 cataloged printings across 14 designs · status: review. Topps&apos; official product page and checklist document this 2026–27 release and the player-specific designs recorded here. Checklist entries are documented as designs; no unlisted parallel matrix, serial limit, print run, or individual physical copy is inferred.</description>
     </item>
     <item>
+      <title>2026–27 NBA Topps NOW Basketball — Victor Wembanyama (8 printings)</title>
+      <link>https://www.meltonia.com/pages/checklist?release=2026-27-topps-now#victor-wembanyama</link>
+      <guid isPermaLink="false">spurs-checklist:release:victor-wembanyama:2026-27-topps-now</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <category>2026-27</category>
+      <category>Victor Wembanyama</category>
+      <description>Victor Wembanyama checklist for 2026–27 NBA Topps NOW Basketball (2026-27 · Topps): 8 cataloged printings across 8 designs · status: review. Ongoing 2026–27 NBA Topps NOW checklist through card #144 (2026-12-18). Print runs cited only where published by Topps; unlisted foil parallels (/50, /25, /10, /5, 1/1) remain separate.</description>
+    </item>
+    <item>
+      <title>2026–27 NBA Topps NOW Basketball — Stephon Castle (2 printings)</title>
+      <link>https://www.meltonia.com/pages/checklist?release=2026-27-topps-now#stephon-castle</link>
+      <guid isPermaLink="false">spurs-checklist:release:stephon-castle:2026-27-topps-now</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <category>2026-27</category>
+      <category>Stephon Castle</category>
+      <description>Stephon Castle checklist for 2026–27 NBA Topps NOW Basketball (2026-27 · Topps): 2 cataloged printings across 2 designs · status: review. Ongoing 2026–27 NBA Topps NOW checklist through card #144 (2026-12-18). Print runs cited only where published by Topps; unlisted foil parallels (/50, /25, /10, /5, 1/1) remain separate.</description>
+    </item>
+    <item>
+      <title>2026–27 NBA Topps NOW Basketball — Dylan Harper (3 printings)</title>
+      <link>https://www.meltonia.com/pages/checklist?release=2026-27-topps-now#dylan-harper</link>
+      <guid isPermaLink="false">spurs-checklist:release:dylan-harper:2026-27-topps-now</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <category>2026-27</category>
+      <category>Dylan Harper</category>
+      <description>Dylan Harper checklist for 2026–27 NBA Topps NOW Basketball (2026-27 · Topps): 3 cataloged printings across 3 designs · status: review. Ongoing 2026–27 NBA Topps NOW checklist through card #144 (2026-12-18). Print runs cited only where published by Topps; unlisted foil parallels (/50, /25, /10, /5, 1/1) remain separate.</description>
+    </item>
+    <item>
       <title>2025–26 Bowman Basketball — Victor Wembanyama (3 printings)</title>
       <link>https://www.meltonia.com/pages/checklist?release=2025-26-bowman#victor-wembanyama</link>
       <guid isPermaLink="false">spurs-checklist:release:victor-wembanyama:2025-26-bowman</guid>
@@ -87,6 +141,24 @@
       <category>2025-26</category>
       <category>Dylan Harper</category>
       <description>Dylan Harper checklist for 2025-26 Bowman (2025-26 · Topps): 208 cataloged printings across 208 designs · status: audited. Physical records transcribed from TCDB. Manufacturer-level fact reconciliation remains pending; imported era labels are unverified.</description>
+    </item>
+    <item>
+      <title>2025–26 Bowman Sapphire Edition Basketball — Victor Wembanyama (4 printings)</title>
+      <link>https://www.meltonia.com/pages/checklist?release=2025-26-bowman-sapphire-edition#victor-wembanyama</link>
+      <guid isPermaLink="false">spurs-checklist:release:victor-wembanyama:2025-26-bowman-sapphire-edition</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <category>2025-26</category>
+      <category>Victor Wembanyama</category>
+      <description>Victor Wembanyama checklist for 2025–26 Bowman Sapphire Edition Basketball (2025-26 · Topps): 4 cataloged printings across 4 designs · status: review. Secondary checklist from Checklist Insider (released 2026-05-28). Records checklist-listed Victor Wembanyama designs pending official Topps PDF verification; unlisted Sapphire parallel matrices remain unknown.</description>
+    </item>
+    <item>
+      <title>2025–26 Bowman Sapphire Edition Basketball — Stephon Castle (2 printings)</title>
+      <link>https://www.meltonia.com/pages/checklist?release=2025-26-bowman-sapphire-edition#stephon-castle</link>
+      <guid isPermaLink="false">spurs-checklist:release:stephon-castle:2025-26-bowman-sapphire-edition</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <category>2025-26</category>
+      <category>Stephon Castle</category>
+      <description>Stephon Castle checklist for 2025–26 Bowman Sapphire Edition Basketball (2025-26 · Topps): 2 cataloged printings across 2 designs · status: review. Secondary checklist from Checklist Insider (released 2026-05-28). Records checklist-listed Stephon Castle designs pending official Topps PDF verification; unlisted Sapphire parallel matrices remain unknown.</description>
     </item>
     <item>
       <title>2025-26 Bowman Sapphire Edition — Dylan Harper (20 printings)</title>
@@ -332,31 +404,31 @@
       <description>Dylan Harper checklist for 2025–26 Topps Chrome Black Basketball (2025-26 · Topps): 10 cataloged printings across 10 designs · status: review. Topps&apos; official product page and checklist document this 2025–26 release and the player-specific designs recorded here. Checklist entries are documented as designs; no unlisted parallel matrix, serial limit, print run, or individual physical copy is inferred.</description>
     </item>
     <item>
-      <title>2025–26 Topps Chrome Cactus Jack Basketball — Victor Wembanyama (5 printings)</title>
+      <title>2025–26 Topps Chrome Cactus Jack Basketball — Victor Wembanyama (8 printings)</title>
       <link>https://www.meltonia.com/pages/checklist?release=2025-26-topps-chrome-cactus-jack#victor-wembanyama</link>
       <guid isPermaLink="false">spurs-checklist:release:victor-wembanyama:2025-26-topps-chrome-cactus-jack</guid>
       <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
       <category>2025-26</category>
       <category>Victor Wembanyama</category>
-      <description>Victor Wembanyama checklist for 2025–26 Topps Chrome Cactus Jack Basketball (2025-26 · Topps): 5 cataloged printings across 5 designs · status: review. Topps&apos; official checklist archive links the 2025–26 Topps Chrome Cactus Jack Basketball checklist. This release is listed for Victor Wembanyama because the official checklist names the player; only printed designs are represented.</description>
+      <description>Victor Wembanyama checklist for 2025–26 Topps Chrome Cactus Jack Basketball (2025-26 · Topps): 8 cataloged printings across 8 designs · status: review. Topps&apos; official checklist archive links the 2025–26 Topps Chrome Cactus Jack Basketball checklist. This release is listed for Victor Wembanyama because the official checklist names the player; only printed designs are represented.</description>
     </item>
     <item>
-      <title>2025–26 Topps Chrome Cactus Jack Basketball — Stephon Castle (0 printings)</title>
+      <title>2025–26 Topps Chrome Cactus Jack Basketball — Stephon Castle (1 printings)</title>
       <link>https://www.meltonia.com/pages/checklist?release=2025-26-topps-chrome-cactus-jack#stephon-castle</link>
       <guid isPermaLink="false">spurs-checklist:release:stephon-castle:2025-26-topps-chrome-cactus-jack</guid>
       <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
       <category>2025-26</category>
       <category>Stephon Castle</category>
-      <description>Stephon Castle checklist for 2025–26 Topps Chrome Cactus Jack Basketball (2025-26 · Topps): 0 cataloged printings across 0 designs · status: review. Topps&apos; official checklist archive links the 2025–26 Topps Chrome Cactus Jack Basketball checklist. This release is listed for Stephon Castle because the official checklist names the player; only printed designs are represented.</description>
+      <description>Stephon Castle checklist for 2025–26 Topps Chrome Cactus Jack Basketball (2025-26 · Topps): 1 cataloged printings across 1 designs · status: review. Topps&apos; official checklist archive links the 2025–26 Topps Chrome Cactus Jack Basketball checklist. This release is listed for Stephon Castle because the official checklist names the player; only printed designs are represented.</description>
     </item>
     <item>
-      <title>2025-26 Topps Chrome Cactus Jack — Dylan Harper (42 printings)</title>
+      <title>2025-26 Topps Chrome Cactus Jack — Dylan Harper (43 printings)</title>
       <link>https://www.meltonia.com/pages/checklist?release=2025-26-topps-chrome-cactus-jack#dylan-harper</link>
       <guid isPermaLink="false">spurs-checklist:release:dylan-harper:2025-26-topps-chrome-cactus-jack</guid>
       <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
       <category>2025-26</category>
       <category>Dylan Harper</category>
-      <description>Dylan Harper checklist for 2025-26 Topps Chrome Cactus Jack (2025-26 · Topps): 42 cataloged printings across 42 designs · status: audited. Physical records transcribed from TCDB. Manufacturer-level fact reconciliation remains pending; imported era labels are unverified.</description>
+      <description>Dylan Harper checklist for 2025-26 Topps Chrome Cactus Jack (2025-26 · Topps): 43 cataloged printings across 43 designs · status: audited. Physical records transcribed from TCDB. Manufacturer-level fact reconciliation remains pending; imported era labels are unverified.</description>
     </item>
     <item>
       <title>2025–26 Topps Chrome Cosmic Basketball — Victor Wembanyama (20 printings)</title>
@@ -584,6 +656,15 @@
       <description>Dylan Harper checklist for 2025-26 Topps Inception (2025-26 · Topps): 28 cataloged printings across 28 designs · status: audited. Physical records transcribed from TCDB. Manufacturer-level fact reconciliation remains pending; imported era labels are unverified.</description>
     </item>
     <item>
+      <title>2025–26 NBA Topps Living Set Basketball — Stephon Castle (1 printings)</title>
+      <link>https://www.meltonia.com/pages/checklist?release=2025-26-topps-living#stephon-castle</link>
+      <guid isPermaLink="false">spurs-checklist:release:stephon-castle:2025-26-topps-living</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <category>2025-26</category>
+      <category>Stephon Castle</category>
+      <description>Stephon Castle checklist for 2025–26 NBA Topps Living Set Basketball (2025-26 · Topps): 1 cataloged printings across 1 designs · status: review. Secondary checklist from Degree Grading. Records Stephon Castle #32 (published print run 6,920; artist Angel S. Aviles); random chase variations/refractors remain separate.</description>
+    </item>
+    <item>
       <title>2025-26 Topps Living — Dylan Harper (4 printings)</title>
       <link>https://www.meltonia.com/pages/checklist?release=2025-26-topps-living#dylan-harper</link>
       <guid isPermaLink="false">spurs-checklist:release:dylan-harper:2025-26-topps-living</guid>
@@ -593,6 +674,24 @@
       <description>Dylan Harper checklist for 2025-26 Topps Living (2025-26 · Topps): 4 cataloged printings across 4 designs · status: audited. Physical records transcribed from TCDB. Manufacturer-level fact reconciliation remains pending; imported era labels are unverified.</description>
     </item>
     <item>
+      <title>2025–26 Topps Match Attax Basketball — Victor Wembanyama (4 printings)</title>
+      <link>https://www.meltonia.com/pages/checklist?release=2025-26-topps-match-attax#victor-wembanyama</link>
+      <guid isPermaLink="false">spurs-checklist:release:victor-wembanyama:2025-26-topps-match-attax</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <category>2025-26</category>
+      <category>Victor Wembanyama</category>
+      <description>Victor Wembanyama checklist for 2025–26 Topps Match Attax Basketball (2025-26 · Topps): 4 cataloged printings across 4 designs · status: review. Secondary checklist from TCDB. Records Victor Wembanyama base and insert designs (#116, 100C-VW, HP-VW, BB-VW); rarity-tier parallels (Blue/Black/Purple/Red/Gold/Aqua) remain separate.</description>
+    </item>
+    <item>
+      <title>2025–26 Topps Match Attax Basketball — Stephon Castle (2 printings)</title>
+      <link>https://www.meltonia.com/pages/checklist?release=2025-26-topps-match-attax#stephon-castle</link>
+      <guid isPermaLink="false">spurs-checklist:release:stephon-castle:2025-26-topps-match-attax</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <category>2025-26</category>
+      <category>Stephon Castle</category>
+      <description>Stephon Castle checklist for 2025–26 Topps Match Attax Basketball (2025-26 · Topps): 2 cataloged printings across 2 designs · status: review. Secondary checklist from TCDB. Records Stephon Castle base and insert designs (#118, HP-SC); rarity-tier parallels (Blue/Black/Purple/Red/Gold/Aqua) remain separate.</description>
+    </item>
+    <item>
       <title>2025-26 Topps Match Attax — Dylan Harper (9 printings)</title>
       <link>https://www.meltonia.com/pages/checklist?release=2025-26-topps-match-attax#dylan-harper</link>
       <guid isPermaLink="false">spurs-checklist:release:dylan-harper:2025-26-topps-match-attax</guid>
@@ -600,6 +699,24 @@
       <category>2025-26</category>
       <category>Dylan Harper</category>
       <description>Dylan Harper checklist for 2025-26 Topps Match Attax (2025-26 · Topps): 9 cataloged printings across 9 designs · status: audited. Physical records transcribed from TCDB. Manufacturer-level fact reconciliation remains pending; imported era labels are unverified.</description>
+    </item>
+    <item>
+      <title>2025–26 Topps Midnight Basketball — Victor Wembanyama (6 printings)</title>
+      <link>https://www.meltonia.com/pages/checklist?release=2025-26-topps-midnight#victor-wembanyama</link>
+      <guid isPermaLink="false">spurs-checklist:release:victor-wembanyama:2025-26-topps-midnight</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <category>2025-26</category>
+      <category>Victor Wembanyama</category>
+      <description>Victor Wembanyama checklist for 2025–26 Topps Midnight Basketball (2025-26 · Topps): 6 cataloged printings across 6 designs · status: review. Secondary checklist from Checklist Insider (released 2026-01-29). Records checklist-listed Victor Wembanyama designs pending official Topps PDF verification; unlisted parallel matrices and serial limits remain unknown.</description>
+    </item>
+    <item>
+      <title>2025–26 Topps Midnight Basketball — Stephon Castle (3 printings)</title>
+      <link>https://www.meltonia.com/pages/checklist?release=2025-26-topps-midnight#stephon-castle</link>
+      <guid isPermaLink="false">spurs-checklist:release:stephon-castle:2025-26-topps-midnight</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <category>2025-26</category>
+      <category>Stephon Castle</category>
+      <description>Stephon Castle checklist for 2025–26 Topps Midnight Basketball (2025-26 · Topps): 3 cataloged printings across 3 designs · status: review. Secondary checklist from Checklist Insider (released 2026-01-29). Records checklist-listed Stephon Castle designs pending official Topps PDF verification; unlisted parallel matrices and serial limits remain unknown.</description>
     </item>
     <item>
       <title>2025-26 Topps Midnight — Dylan Harper (107 printings)</title>
@@ -701,6 +818,15 @@
       <description>Dylan Harper checklist for 2025–26 Topps Pristine Basketball (2025-26 · Topps): 14 cataloged printings across 14 designs · status: review. Topps&apos; official product page links this checklist PDF. The release contributes only player-specific rows explicitly printed in the checklist; unlisted parallels, serial limits, and artwork variants are not inferred.</description>
     </item>
     <item>
+      <title>2025–26 Topps Rip Night Basketball — Victor Wembanyama (1 printings)</title>
+      <link>https://www.meltonia.com/pages/checklist?release=2025-26-topps-rip-night#victor-wembanyama</link>
+      <guid isPermaLink="false">spurs-checklist:release:victor-wembanyama:2025-26-topps-rip-night</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <category>2025-26</category>
+      <category>Victor Wembanyama</category>
+      <description>Victor Wembanyama checklist for 2025–26 Topps Rip Night Basketball (2025-26 · Topps): 1 cataloged printings across 1 designs · status: review. Secondary checklist from TCDB (25-card BK1–BK25 promo set for 2026 Topps Hobby Rip Night). Records Victor Wembanyama #BK20; color parallels (Blue, Gold, Orange, Red) remain separate pending official Topps checklist.</description>
+    </item>
+    <item>
       <title>2025-26 Topps Rip Night — Dylan Harper (5 printings)</title>
       <link>https://www.meltonia.com/pages/checklist?release=2025-26-topps-rip-night#dylan-harper</link>
       <guid isPermaLink="false">spurs-checklist:release:dylan-harper:2025-26-topps-rip-night</guid>
@@ -708,6 +834,33 @@
       <category>2025-26</category>
       <category>Dylan Harper</category>
       <description>Dylan Harper checklist for 2025-26 Topps Rip Night (2025-26 · Topps): 5 cataloged printings across 5 designs · status: audited. Physical records transcribed from TCDB. Manufacturer-level fact reconciliation remains pending; imported era labels are unverified.</description>
+    </item>
+    <item>
+      <title>2025–26 Topps Royalty Basketball — Victor Wembanyama (10 printings)</title>
+      <link>https://www.meltonia.com/pages/checklist?release=2025-26-topps-royalty#victor-wembanyama</link>
+      <guid isPermaLink="false">spurs-checklist:release:victor-wembanyama:2025-26-topps-royalty</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <category>2025-26</category>
+      <category>Victor Wembanyama</category>
+      <description>Victor Wembanyama checklist for 2025–26 Topps Royalty Basketball (2025-26 · Topps): 10 cataloged printings across 10 designs · status: review. Secondary checklist from Checklist Insider (Dec 16, 2026; FDI presale Dec 17, 2026, street date Jan 15, 2027). Records checklist-listed Victor Wembanyama designs pending official Topps PDF verification; unlisted parallel matrices and serial limits remain unknown.</description>
+    </item>
+    <item>
+      <title>2025–26 Topps Royalty Basketball — Stephon Castle (12 printings)</title>
+      <link>https://www.meltonia.com/pages/checklist?release=2025-26-topps-royalty#stephon-castle</link>
+      <guid isPermaLink="false">spurs-checklist:release:stephon-castle:2025-26-topps-royalty</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <category>2025-26</category>
+      <category>Stephon Castle</category>
+      <description>Stephon Castle checklist for 2025–26 Topps Royalty Basketball (2025-26 · Topps): 12 cataloged printings across 12 designs · status: review. Secondary checklist from Checklist Insider (Dec 16, 2026; FDI presale Dec 17, 2026, street date Jan 15, 2027). Records checklist-listed Stephon Castle designs pending official Topps PDF verification; unlisted parallel matrices and serial limits remain unknown.</description>
+    </item>
+    <item>
+      <title>2025–26 Topps Royalty Basketball — Dylan Harper (15 printings)</title>
+      <link>https://www.meltonia.com/pages/checklist?release=2025-26-topps-royalty#dylan-harper</link>
+      <guid isPermaLink="false">spurs-checklist:release:dylan-harper:2025-26-topps-royalty</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <category>2025-26</category>
+      <category>Dylan Harper</category>
+      <description>Dylan Harper checklist for 2025–26 Topps Royalty Basketball (2025-26 · Topps): 15 cataloged printings across 15 designs · status: review. Secondary checklist from Checklist Insider (Dec 16, 2026; FDI presale Dec 17, 2026, street date Jan 15, 2027). Records checklist-listed Dylan Harper designs pending official Topps PDF verification; unlisted parallel matrices and serial limits remain unknown.</description>
     </item>
     <item>
       <title>2025–26 Topps Signature Class Basketball — Victor Wembanyama (9 printings)</title>

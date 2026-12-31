@@ -1,0 +1,40 @@
+# spurs-open-data
+
+> Evidence-led CC-BY-4.0 open dataset for San Antonio Spurs basketball cards published by Meltonia LLC: structured checklists, Ghost Index evidence dossiers, the 476-term Hobby Atlas glossary, an OpenAPI 3.1 schema, and RSS 2.0 / JSON Feed 1.1 feeds. Zero-PII; strictly public hobby reference metadata.
+
+## Verified Snapshot
+
+- Catalog Version: `2026.12.13-manufacturer.12-883a761fd743`
+- Generated At: `2026-12-13T00:00:00.000Z`
+- Totals: `7,215` cataloged printings, `4,993` unique designs, `228` cataloged releases across `3` structured player catalogs (Victor Wembanyama: `100` releases / `2,810` printings; Dylan Harper: `73` / `3,457`; Stephon Castle: `55` / `948`).
+- 2026–27 Season Spotlight: `174` printings across `4` unique releases (`2026-27-topps`, `2026-27-topps-chrome`, `2026-27-topps-hoops`, `2026-27-topps-now`) and `12` player-release entries.
+- Ghost Index: `10` tracked dossiers (`9` published cases: `6` SSP set family, `3` classification not established; `1` unpublished candidate).
+- Hobby Atlas Glossary: `476` terms (Meltonia Hobby Atlas v1.0).
+- License: Creative Commons Attribution 4.0 International (CC BY 4.0).
+
+## Versioned Static JSON API (`data/v1/`)
+
+- [Summary JSON](https://raw.githubusercontent.com/meltoniallc/spurs-open-data/main/data/v1/summary.json): catalog totals, player summaries, season breakdowns, 2026–27 spotlight, and Ghost Index counts.
+- [Releases JSON](https://raw.githubusercontent.com/meltoniallc/spurs-open-data/main/data/v1/releases.json): all 228 player-release entries sorted newest-first with counts, verification status, and manufacturer source links (`null` when unrecorded).
+- [Ghost Index JSON](https://raw.githubusercontent.com/meltoniallc/spurs-open-data/main/data/v1/ghost-index.json): evidence-led Ghost Index dataset separating 9 published cases and 1 unpublished candidate under the Null-Means-Unknown doctrine.
+- [Glossary JSON](https://raw.githubusercontent.com/meltoniallc/spurs-open-data/main/data/v1/glossary.json): 476-term Meltonia Hobby Atlas v1.0 glossary with canonical `#term-{id}` anchors.
+- [OpenAPI 3.1 Spec](https://raw.githubusercontent.com/meltoniallc/spurs-open-data/main/data/v1/openapi.json): read-only OpenAPI 3.1.0 schema covering all hosted `data/v1/` endpoints.
+
+## Syndication Feeds, Badges, Previews & Integrity
+
+- [Releases RSS 2.0](https://raw.githubusercontent.com/meltoniallc/spurs-open-data/main/feeds/releases.xml)
+- [Releases JSON Feed 1.1](https://raw.githubusercontent.com/meltoniallc/spurs-open-data/main/feeds/releases.json)
+- [Ghost Index RSS 2.0](https://raw.githubusercontent.com/meltoniallc/spurs-open-data/main/feeds/ghost-index.xml)
+- [SHA-256 Checksum Manifest](https://raw.githubusercontent.com/meltoniallc/spurs-open-data/main/SHA256SUMS): SHA-256 digests for all 22 published JSON, feed, badge, and OG SVG artifacts.
+- [Example Python Client](https://raw.githubusercontent.com/meltoniallc/spurs-open-data/main/examples/fetch_spurs_open_data.py): zero-dependency Python 3.10+ stdlib client supporting `--local-dir` and live HTTPS fetches.
+
+## Canonical Live Collector Tools (www.meltonia.com)
+
+- [SPURS Checklist](https://www.meltonia.com/pages/checklist): live interactive checklist covering Victor Wembanyama, Stephon Castle, Dylan Harper, and Carter Bryant.
+- [The Ghost Index](https://www.meltonia.com/pages/ghost-index): live collector-led rare card research ledger.
+- [The Ladder Room](https://www.meltonia.com/pages/ladder-room): live inventory grouped by card design along each parallel ladder.
+- [Card Guide & Hobby Atlas](https://www.meltonia.com/pages/guide): live 476-term hobby glossary with `#term-{id}` anchors.
+
+## Null-Means-Unknown Doctrine
+
+Unsourced print runs, serial limits, grader populations, physical sightings, and case assessments are published explicitly as `null` or `not_assessed` — never invented as `0` or inferred from missing records.

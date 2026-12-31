@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import importlib.util
 import io
 import json
@@ -23,6 +24,18 @@ BADGES_DIR = ROOT / "badges"
 OG_DIR = ROOT / "og"
 EXAMPLES_DIR = ROOT / "examples"
 
+_DISALLOWED_PUBLIC_TOKENS = (
+    ".".join(("checklist", "meltonia", "com")),
+    "-".join(("meltonia", "card", "atlas")),
+    "-".join(("meltonia", "automation")),
+    "-".join(("meltonia", "cockpit")),
+    "-".join(("meltonia", "harness")),
+    "-".join(("meltonia", "operator", "console")),
+    "".join(("melton", "ite")),
+    "-".join(("comps", "daily")),
+    "-".join(("meltonia", "continuity")),
+)
+_SHA256_LINE_RE = re.compile(r"^([0-9a-f]{64})  (.+)$")
 _LOCAL_PATH_RE = re.compile(
     r"(?i)(?:file://|(?<![A-Za-z0-9_])/(?:Users|home|root|etc)/|[A-Z]:\\\\(?:Users|Windows|Program Files)|\\\\\\\\wsl)"
 )
@@ -79,7 +92,9 @@ class DatasetIntegrityTest(unittest.TestCase):
 
     def test_openapi_spec_is_valid_3_1(self):
         raw_text = (DATA_V1 / "openapi.json").read_text(encoding="utf-8")
-        self.assertNotIn("meltonia-card-atlas", raw_text)
+        raw_lower = raw_text.lower()
+        for token in _DISALLOWED_PUBLIC_TOKENS:
+            self.assertNotIn(token, raw_lower, f"Disallowed token leaked in openapi.json: {token}")
         spec = json.loads(raw_text)
         self.assertTrue(str(spec.get("openapi", "")).startswith("3.1."))
         self.assertEqual(spec["info"]["license"]["identifier"], "CC-BY-4.0")
@@ -225,11 +240,19 @@ class DatasetIntegrityTest(unittest.TestCase):
             sorted(DATA_V1.glob("*.json"))
             + sorted(FEEDS_DIR.glob("*.json"))
             + sorted(FEEDS_DIR.glob("*.xml"))
+            + sorted(BADGES_DIR.glob("*.svg"))
+            + sorted(OG_DIR.glob("*.svg"))
+            + [
+                ROOT / name
+                for name in ("README.md", "llms.txt", "CHANGELOG.md", "CITATION.cff", "SECURITY.md", "SHA256SUMS")
+            ]
         )
-        self.assertGreaterEqual(len(data_files), 8)
+        self.assertGreaterEqual(len(data_files), 28)
         for path in data_files:
+            self.assertTrue(path.is_file(), f"Required public file missing: {path}")
             with self.subTest(file=path.relative_to(ROOT).as_posix()):
                 text = path.read_text(encoding="utf-8")
+                lower = text.lower()
                 self.assertIsNone(
                     _LOCAL_PATH_RE.search(text),
                     f"Local filesystem path leaked in {path}",
@@ -238,11 +261,61 @@ class DatasetIntegrityTest(unittest.TestCase):
                     _CREDENTIAL_PREFIX_RE.search(text),
                     f"Credential-shaped token prefix found in {path}",
                 )
-                self.assertNotIn(
-                    "meltonia-card-atlas",
-                    text,
-                    f"Private repository name leaked in {path}",
-                )
+                for token in _DISALLOWED_PUBLIC_TOKENS:
+                    self.assertNotIn(
+                        token,
+                        lower,
+                        f"Disallowed private or retired token ({token}) leaked in {path}",
+                    )
+
+    def test_sha256sums_manifest_integrity(self):
+        manifest_path = ROOT / "SHA256SUMS"
+        self.assertTrue(manifest_path.is_file(), "SHA256SUMS must exist at repository root")
+        expected_files = sorted(
+            path.relative_to(ROOT).as_posix()
+            for path in (
+                *DATA_V1.glob("*.json"),
+                *FEEDS_DIR.glob("*.json"),
+                *FEEDS_DIR.glob("*.xml"),
+                *BADGES_DIR.glob("*.svg"),
+                *OG_DIR.glob("*.svg"),
+            )
+        )
+        lines = [line for line in manifest_path.read_text(encoding="utf-8").splitlines() if line.strip()]
+        seen_paths: list[str] = []
+        for line in lines:
+            match = _SHA256_LINE_RE.match(line)
+            self.assertIsNotNone(match, f"Malformed SHA256SUMS line: {line!r}")
+            expected_digest, rel_path = match.group(1), match.group(2)
+            target = (ROOT / rel_path).resolve()
+            self.assertTrue(target.is_relative_to(ROOT.resolve()))
+            self.assertFalse((ROOT / rel_path).is_symlink(), f"Symlink in SHA256SUMS: {rel_path}")
+            self.assertTrue(target.is_file(), f"SHA256SUMS target missing: {rel_path}")
+            actual_digest = hashlib.sha256(target.read_bytes()).hexdigest()
+            self.assertEqual(actual_digest, expected_digest, f"SHA-256 mismatch for {rel_path}")
+            seen_paths.append(rel_path)
+
+        self.assertEqual(seen_paths, expected_files, "SHA256SUMS must cover all published dataset, feed, badge, and OG files in sorted order")
+
+    def test_readme_llms_and_badge_match_summary_counts(self):
+        summary = _load_json(DATA_V1 / "summary.json")
+        totals = summary["totals"]
+        printings_str = f"{totals['printings']:,}"
+        designs_str = f"{totals['designs']:,}"
+        releases_str = f"{totals['releases']}"
+
+        for doc_name in ("README.md", "llms.txt"):
+            doc_path = ROOT / doc_name
+            self.assertTrue(doc_path.is_file(), f"{doc_name} must exist at repository root")
+            text = doc_path.read_text(encoding="utf-8")
+            with self.subTest(doc=doc_name):
+                self.assertIn(summary["catalogVersion"], text)
+                self.assertIn(printings_str, text)
+                self.assertIn(designs_str, text)
+                self.assertIn(releases_str, text)
+
+        badge_svg = (BADGES_DIR / "spurs-checklist-count.svg").read_text(encoding="utf-8")
+        self.assertIn(f"{printings_str} printings · {totals['releases']:,} sets", badge_svg)
 
     def test_citation_cff_metadata(self):
         citation_path = ROOT / "CITATION.cff"
@@ -279,7 +352,9 @@ class DatasetIntegrityTest(unittest.TestCase):
         )
         self.assertEqual(text_run.returncode, 0, msg=text_run.stderr)
         self.assertIn(summary["catalogVersion"], text_run.stdout)
-        self.assertIn("7,090 printings", text_run.stdout)
+        self.assertIn(f"{summary['totals']['printings']:,} printings", text_run.stdout)
+        self.assertIn(f"{summary['totals']['designs']:,} designs", text_run.stdout)
+        self.assertIn(f"{summary['totals']['releases']} releases", text_run.stdout)
         self.assertIn("GI-WEM-001", text_run.stdout)
 
         json_run = subprocess.run(
@@ -293,6 +368,8 @@ class DatasetIntegrityTest(unittest.TestCase):
         payload = json.loads(json_run.stdout)
         self.assertEqual(payload["catalogVersion"], summary["catalogVersion"])
         self.assertEqual(payload["totals"]["printings"], summary["totals"]["printings"])
+        self.assertEqual(payload["totals"]["designs"], summary["totals"]["designs"])
+        self.assertEqual(payload["totals"]["releases"], summary["totals"]["releases"])
         self.assertEqual(payload["ghostIndex"]["published"], ghost["counts"]["published"])
         self.assertEqual(len(payload["ghostIndex"]["cases"]), len(ghost["cases"]))
 
